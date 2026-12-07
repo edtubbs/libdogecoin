@@ -250,14 +250,13 @@ dogecoin_zk_err_t dogecoin_zk_verify_groth16(
  * vk slices, then forwards to dogecoin_zk_verify_groth16 (mode 0) or
  * returns DOGECOIN_ZK_ERR_DELEGATED for mode 1 (PLONK — verified via
  * snarkjs by the demo helpers) and DOGECOIN_ZK_ERR_NOT_IMPLEMENTED for mode
- * 2 (STARK).  When the payload itself carries an embedded verification key
- * (v1 layout) it is preferred over the caller-supplied `vk_blob`; the
- * external vk is only used as a fallback for legacy v0 payloads.
+ * 2 (STARK). For Groth16, the caller must supply a trusted verification
+ * key; a key embedded in the payload must match it.
  *
  * @param payload       ZKP1 reveal payload bytes
  * @param payload_len   byte length of `payload`
- * @param vk_blob       (optional) externally-supplied verification key for v0
- * @param vk_blob_len   byte length of `vk_blob` (0 if `vk_blob` is NULL)
+ * @param vk_blob       externally trusted verification key
+ * @param vk_blob_len   byte length of `vk_blob`
  *
  * @return DOGECOIN_ZK_OK on a valid proof; one of DOGECOIN_ZK_ERR_* on
  *         decode / argument / verifier failure; DOGECOIN_ZK_ERR_DELEGATED
@@ -285,16 +284,13 @@ dogecoin_zk_err_t dogecoin_zk_verify_proof(
     if (e != DOGECOIN_ZK_OK) return e;
     (void)circuit_id;
 
-    /* Prefer the vk embedded in the reveal payload — that's the whole point
-     * of the v1 self-contained-reveal layout: every byte needed to validate
-     * the proof on chain is in the reveal itself.  Fall back to the caller-
-     * supplied vk only when the payload didn't carry one (legacy v0).      */
-    const uint8_t* eff_vk    = (embedded_vk && embedded_vk_len > 0) ? embedded_vk    : vk_blob;
-    size_t         eff_vk_len = (embedded_vk && embedded_vk_len > 0) ? embedded_vk_len : vk_blob_len;
-
     switch (mode) {
     case DOGECOIN_ZK_MODE_GROTH16:
-        return dogecoin_zk_verify_groth16(eff_vk, eff_vk_len,
+        if (!vk_blob || !vk_blob_len) return DOGECOIN_ZK_ERR_UNTRUSTED_KEY;
+        if (embedded_vk_len &&
+            (embedded_vk_len != vk_blob_len || memcmp(embedded_vk, vk_blob, vk_blob_len)))
+            return DOGECOIN_ZK_ERR_UNTRUSTED_KEY;
+        return dogecoin_zk_verify_groth16(vk_blob, vk_blob_len,
                                           public_inputs, public_inputs_len,
                                           proof, proof_len);
     case DOGECOIN_ZK_MODE_PLONK:

@@ -18,7 +18,7 @@ In the initial stage, a ZK proof commitment is embedded in a transaction output 
 In a later stage, this proposal is intended to migrate from OP_RETURN commitments to a dedicated reserved opcode path (for example via OP_SUCCESSx-based soft fork design), enabling native script-level validation semantics and stronger on-chain composability.
 
 The current implementation focus is Groth16 (snarkjs/rapidsnark-compatible JSON encoding) and PLONK for interim, classical-security deployments; STARK_S2 (mode 0x02; hash/FRI-based, no pairing- or DLOG-based assumptions) is the reserved post-quantum-safe growth slot and the long-term in-process verifier target.
-For post-quantum-safe spend authorization in libdogecoin '''today''', the canonical path is the already-shipping sibling Post-Quantum Signature Commitments BIP (Falcon-512, Dilithium2, and Raccoon-G-44 in-library verifiers — see "PQC-safe growth path" under Rationale).
+The sibling Post-Quantum Signature Commitments proposal provides verifier-side publication, not post-quantum consensus spend authorization. Raccoon-G remains experimental.
 This document is written in standard BIP format and is a sibling proposal to that Post-Quantum Signature Commitments BIP, sharing the same TX_C + TX_R staging model, the same canonical 39-byte tagged OP_RETURN shape, the same SPV scanning/log conventions, and the same explicit migration target away from classical-only primitives toward post-quantum-safe primitives.
 It can be adapted to a DIP process if/when a formal DIP track is preferred.
 
@@ -127,7 +127,7 @@ Where <code>ZK_PAYLOAD</code> is the canonical encoding defined in "Phase 1: ZK 
 Phase 1 defines two on-chain wire formats for the verification key (<code>vk</code>):
 
 * '''ZKP1 v0 (legacy):''' the version byte at offset 5 is <code>0x00</code> and the canonical payload contains only <code>(magic, mode, version, circuit_id, public_inputs, proof)</code>. The verifier must obtain <code>vk</code> through an out-of-band channel (signed releases, a separate registry transaction, etc.). v0 is retained for backwards compatibility with reveals published before this spec stabilized; new deployments MUST NOT emit v0.
-* '''ZKP1 v1 (self-contained reveal, RECOMMENDED for new deployments):''' the version byte at offset 5 is <code>0x01</code> and the canonical payload appends a trailing <code>VK_LEN4 || VK</code> block after the proof. v1 reveals are fully self-contained: a verifier with no access to the original <code>verification_key.json</code> can reassemble the ZKP1 payload from TX_R, extract the embedded vk, and re-run <code>snarkjs &lt;system&gt; verify</code> end-to-end against on-chain bytes alone. Because the vk is hashed into <code>SHA256d(ZK_PAYLOAD) == commit32</code>, swapping the vk after publication invalidates the commitment match — the consensus-relevant binding is preserved.
+* '''ZKP1 v1:''' the version byte at offset 5 is <code>0x01</code> and the payload appends <code>VK_LEN4 || VK</code>. The commitment covers the embedded key, but does not make it trustworthy. Verifiers MUST compare it with a key independently trusted for the expected proof system and circuit.
 
 Implementations MUST accept both versions and SHOULD emit v1 by default for new deployments. v0 is retained for backwards compatibility with existing on-chain pairs.
 
@@ -326,7 +326,7 @@ Given a TX_R with carrier-tagged scriptSig(s):
 # Validate the ZKP1 header (magic = "ZKP1", allow-listed mode byte, length fields self-consistent).
 # Recompute <code>commitment32 = SHA256d(ZK_PAYLOAD)</code> via <code>dogecoin_zk_get_commitment_hash</code>.
 # Cross-validate: match the recomputed commitment against buffered OP_RETURN commitments from TX_C transactions (current block plus a small look-back window). If matched, report <code>matched_txc_txpos</code> identifying the originating commitment transaction.
-# Optionally invoke <code>dogecoin_zk_verify_proof(payload, payload_len, NULL, 0)</code> to verify the proof in-process when libdogecoin was built with <code>--with-rapidsnark</code>; otherwise log "DELEGATED" and rely on the commit-match alone (analogous to PQC's commit-match-before-signature-verify intermediate state).
+# Check that the proof system and circuit identifier match application policy, and verify the proof against an independently trusted key. A commitment match alone is not proof verification.
 # Log the validation result including <code>payload_len</code>, mode, and TX_R txid for diagnostic and audit purposes.
 
 ====SPV Log Markers====
@@ -335,11 +335,11 @@ The SPV scanner emits the following deterministic log lines for downstream tooli
 
 <source>
 [zk-commit] Pending at height=H txpos=P commit=C mode=M source=op_return
-[zk-commit] Valid at height=H txpos=P commit=C mode=M source=carrier_scriptsig matched_txc_txpos=Pc payload_len=L txr_txid=T
+[zk-commit] Commitment match at height=H txpos=P commit=C mode=M source=carrier_scriptsig matched_txc_txpos=Pc payload_len=L txr_txid=T
 [zk-commit] ZK verification PASSED at height=H txpos=P mode=M
 [zk-commit] ZK verification DELEGATED at height=H txpos=P mode=M err=E
 [zk-commit] ZK verification FAILED at height=H txpos=P mode=M err=E
-[zk-commit] Reveal validated: TX_R=T commit=C payload_len=L mode=M height=H
+[zk-commit] Reveal not verified: trusted circuit/key policy and authenticated carrier linkage unavailable: TX_R=T commit=C height=H
 [zk-commit] tx_binding match txr_txid=T recomputed=R public_input[2]=P
 [zk-commit] tx_binding mismatch txr_txid=T recomputed=R public_input[2]=P
 [zk-commit] tx_binding skipped: expected >=3 public inputs (got N) — payload predates tx-base binding
@@ -355,7 +355,7 @@ Three verification levels are emitted, mirroring the PQC carrier's commit-match-
 # '''DELEGATED:''' the verifier is not compiled in and verification is left to off-box tooling. The commitment-match (Step 5 above) still holds, providing equivalent assurance to PQC's "commit_ok before sig_verify" intermediate state — the on-chain payload provably hashes to the published commitment.
 # '''FAILED:''' the verifier ran and rejected the proof.
 
-In all three cases, the <code>Reveal validated</code> line is emitted on PASSED or DELEGATED, on the rationale that the cryptographic commitment binding is the consensus-relevant assertion at Phase 1; in-process proof verification is a defense-in-depth check for nodes that opt in.
+The current scanner has no trusted circuit/key policy or authenticated carrier linkage; it reports a commitment match but does not report a verified reveal. A delegated or unavailable verifier is not proof success.
 
 ====Carrier Sizes (illustrative)====
 
@@ -436,19 +436,18 @@ Canonical encoding requirements are mandatory to avoid ambiguous parsing and com
 
 For replay protection, applications that need transaction-binding (rather than just proof-binding) MUST include the spending sighash, the spending tx Merkle root, or another suitable binding in the proof's public inputs; otherwise a Phase 1 commitment-match alone does not prevent reusing a valid proof in a different spend context.
 
-For verifier-key trust, Phase 1 mandates ZKP1 v1 for new deployments: the verification key is embedded in the same canonical byte string that produces <code>commit32 = SHA256d(ZK_PAYLOAD)</code>, so the on-chain commitment covers the vk in addition to the proof and public inputs, and a verifier can recover the entire validation tuple <code>(public_inputs, proof, vk)</code> from a single TX_R reveal. ZKP1 v0 remains accepted by decoders for backwards compatibility with reveals published before v1; deployers MUST NOT publish new v0 reveals because they require an out-of-band <code>vk</code> channel that is outside the consensus-relevant binding and therefore vulnerable to verifier-substitution attacks.
+For verifier-key trust, verifiers MUST independently select a trusted verification key and expected circuit; embedding a key or committing to it does not make it trusted. The library's Groth16 payload verifier requires a caller-supplied trusted key and rejects a different embedded key; callers must separately check the mode and circuit identifier.
 
-For DELEGATED verification, the <code>Reveal validated</code> line indicates only that <code>SHA256d(ZK_PAYLOAD)</code> matches the on-chain commitment — it does not assert proof validity. Auditors and high-assurance verifiers SHOULD run an in-process or off-box verification step before acting on a "DELEGATED" outcome.
+For DELEGATED or unimplemented verification, a commitment match does not assert proof validity. Groth16 and PLONK use pairing-based cryptography and are not post-quantum. STARK verification and Dogecoin proof-size benchmarking remain future work.
 
 ===External verifier hand-off (PLONK and other DELEGATED modes)===
 
 Because libdogecoin does not ship a native PLONK verifier (and does not ship a native Groth16 verifier unless built with rapidsnark), Phase 1's PLONK verification path is intentionally an external-verifier hand-off:
 
-# spvnode walks the chain, matches the TX_R reveal payload against a buffered TX_C commitment, and emits <code>[zk-commit] Reveal validated: TX_R=...</code> for the matched pair.
-# An end-to-end driver (e.g. <code>contrib/zk_carrier/scripts/broadcast_set.sh</code>) MUST then invoke the canonical external verifier — for PLONK that is <code>snarkjs plonk verify recovered_vk.json public.json proof.json</code> against the vk recovered from the on-chain reveal — and tee the verifier's transcript into the curated mainnet log alongside the spvnode lines.
-# The external verifier MUST be invoked AFTER spvnode emits <code>Reveal validated</code> for the corresponding pair, so that an auditor reading the log can correlate the on-chain commitment match with the off-box cryptographic check.
+# spvnode reports a commitment match, not a validated reveal.
+# An external verifier must use an independently trusted verification key and check the expected proof system and circuit, proof, public inputs, transaction binding, and carrier linkage.
 
-This split — commitment matching enforced by spvnode, proof validity attested by an external verifier — preserves libdogecoin's policy of keeping prover and verifier code paths out of consensus while still giving operators a single end-to-end log that demonstrates both halves of "<code>SHA256d(ZK_PAYLOAD)</code> matched the on-chain commit AND the proof verifies under the revealed vk".
+This split keeps proof verification outside consensus. Verification under a key recovered solely from the reveal does not establish that the key or circuit is trusted.
 
 ==Reference Implementation==
 
@@ -478,7 +477,7 @@ The following matrix lists which proof systems libdogecoin natively supports (in
 | STARK_S2 (hash/FRI; post-quantum-safe growth slot — see "PQC-safe growth path" under Rationale) || none — DELEGATED || none — <code>dogecoin_zk_verify_proof</code> returns NOT_IMPLEMENTED || none yet || <code>--enable-zk-carrier</code> reserves the mode byte || N/A (reserved)
 |}
 
-Native Groth16 verification is wired in two interchangeable backends — rapidsnark (<code>--with-rapidsnark</code>) and herumi/mcl (<code>--with-mcl[=DIR]</code>); both consume the same snarkjs JSON encoding embedded in the ZKP1 payload, so a build with either flag will verify the identical on-chain reveal end-to-end. Without either flag, Groth16 verification falls through to <code>DELEGATED</code> exactly like PLONK, and the off-box snarkjs invocation in <code>contrib/zk_carrier/scripts/</code> still validates against on-chain bytes alone.
+Native Groth16 verification is available through rapidsnark (<code>--with-rapidsnark</code>) or herumi/mcl (<code>--with-mcl[=DIR]</code>) when the caller provides an independently trusted verification key and applies its circuit policy. Without a backend, Groth16 verification returns <code>DELEGATED</code>, as does PLONK. The off-box diagnostic also requires a trusted key and circuit identifier; explorer data and carrier linkage are not authenticated by it.
 
 Current CLI wiring reflects this implementation model:
 
@@ -486,14 +485,14 @@ Current CLI wiring reflects this implementation model:
 * <code>such -c zk_add_commit_and_carrier_tx</code> attaches both the OP_RETURN commitment and the P2SH carrier outputs in one call, and prints <code>carrier_part_total</code>, <code>carrier_first_vout</code>, and <code>carrier_part_scriptsig[i]</code> for the operator to assemble TX_R;
 * <code>such -c zk_extract_carrier</code> reassembles and prints the ZK payload hex from a TX_R for round-trip cross-checking against what was published.
 
-Current end-to-end script behavior is aligned with the parallel PQC mainnet flow (<code>contrib/mainnet_falcon_test.sh</code>):
+The example scripts are demonstrations, not trusted verification or consensus checks:
 
-* the <code>contrib/zk_carrier/scripts/run_full_zk_carrier_demo.sh</code> driver supports commitment-only and carrier modes; auto-discovers the funding UTXO from public block explorers (dogechain.info / blockcypher / blockchair fallbacks); inherits the public demo WIF/address from the PQC scripts; and watches the <code>spvnode -d</code> log for the <code>[zk-commit] Reveal validated</code> marker as the success criterion;
+* the <code>contrib/zk_carrier/scripts/run_full_zk_carrier_demo.sh</code> driver supports commitment-only and carrier modes and uses a public demonstration key;
 * <code>spvnode</code>'s <code>-p</code> (checkpoint) flag uses the most recent baked-in mainnet checkpoint to skip the genesis-to-checkpoint header sync, keeping the validation roundtrip to minutes once fees are properly sized.
 
 ==Mainnet Examples==
 
-The following examples are from confirmed Dogecoin mainnet transactions demonstrating Phase 1 ZK carrier commitment publication, P2SH carrier reveal, and full on-chain proof validation. Both examples publish ZKP1 v1 reveals (verification key embedded in the canonical payload), so the validation tuple <code>(public_inputs, proof, vk)</code> is recovered from a single TX_R reveal and verified against on-chain bytes only — no out-of-band <code>verification_key.json</code> is consulted at any step. The format mirrors the Falcon-512 / Dilithium2 / Raccoon-G mainnet examples in the parallel PQC BIP.
+The following are historical demonstrations, not evidence of trusted proof verification or authenticated carrier linkage. Historical <code>Reveal validated</code> labels could be emitted when verification was delegated; embedded keys were not independently trusted. Statements and logs below describing them as validated must be read with those limitations.
 
 A recent mainnet checkpoint is baked in at height 6191600 (hash <code>a8eeeadc81e8def69167f0d82c50c4d05fdb0c6ffd17a6af955f80d6925e0f0d</code>, 2026-05-03T18:54:38Z) so <code>spvnode -p</code> rescans of these and subsequent ZK carrier pairs only need to sync the final ~30 blocks of headers before reaching the published commitments.
 

@@ -1578,7 +1578,7 @@ void dogecoin_net_spv_post_cmd(dogecoin_node *node, dogecoin_p2p_msg_hdr *hdr, s
                     }
                 }
 
-                /* --- ZK Phase 2: Detect TX_R carrier scriptSigs and validate --- */
+                /* --- ZK: Detect TX_R carrier scriptSigs and match commitments --- */
                 {
                     uint8_t* zk_payload = NULL;
                     size_t zk_payload_len = 0;
@@ -1613,7 +1613,7 @@ void dogecoin_net_spv_post_cmd(dogecoin_node *node, dogecoin_p2p_msg_hdr *hdr, s
                                 spv_zk_remove_pending(client, matched_entry);
                                 matched_entry = NULL; /* poison: do NOT dereference past this point. */
 
-                                client->nodegroup->log_write_cb("[zk-commit] Valid at height=%d txpos=%u commit=%s mode=%u source=carrier_scriptsig matched_txc_txpos=%u payload_len=%zu txr_txid=%s\n",
+                                client->nodegroup->log_write_cb("[zk-commit] Commitment match at height=%d txpos=%u commit=%s mode=%u source=carrier_scriptsig matched_txc_txpos=%u payload_len=%zu txr_txid=%s\n",
                                                                  pindex->height, i, commit_hex, (unsigned)matched_mode, matched_txpos, zk_payload_len, txr_txid_hex);
 
                                 /* Fully decode and log every ZKP1 field for log-level auditability.
@@ -1631,13 +1631,8 @@ void dogecoin_net_spv_post_cmd(dogecoin_node *node, dogecoin_p2p_msg_hdr *hdr, s
                                  *  -1 = mismatch (proof was lifted from another funding tx and
                                  *       replayed under this commit)
                                  *
-                                 * Threaded out of the decode block so the gating below the
-                                 * verify_proof call can refuse to log "Reveal validated" on a
-                                 * mismatch.  Without this, a replayed historic proof with the
-                                 * right commit32 would still print Reveal validated whenever
-                                 * the verifier returned DELEGATED — negating the BIP's only
-                                 * replay-protection mechanism for the no-in-process-verifier
-                                 * (mobile / spv-only) build configuration. */
+                                 * This is a diagnostic only: a match does not authenticate
+                                 * the prevout, the proof, or the carrier linkage. */
                                 int zk_binding_state = 0;
                                 {
                                     dogecoin_zk_mode_t dec_mode = (dogecoin_zk_mode_t)0;
@@ -1770,7 +1765,7 @@ void dogecoin_net_spv_post_cmd(dogecoin_node *node, dogecoin_p2p_msg_hdr *hdr, s
                                                                 txr_txid_hex, recomputed_hex, parsed_hex);
                                                         } else {
                                                             client->nodegroup->log_write_cb(
-                                                                "[zk-commit] tx_binding skipped: expected >=3 public inputs (got %zu) — payload predates tx-base binding\n",
+                                                                "[zk-commit] tx_binding skipped: could not parse public input 2 (tokens=%zu)\n",
                                                                 binding_token_count);
                                                         }
                                                     } else {
@@ -1797,39 +1792,26 @@ void dogecoin_net_spv_post_cmd(dogecoin_node *node, dogecoin_p2p_msg_hdr *hdr, s
                                     }
                                 }
 
-                                /* In-process proof verification uses only bytes carried by the
-                                   reveal payload (v1 embedded vk). Without a compiled verifier
-                                   this returns DOGECOIN_ZK_ERR_NOT_IMPLEMENTED / DELEGATED. */
+                                /* The scanner has no trusted circuit/key policy. An embedded
+                                   key cannot establish trust in its own proof. */
                                 dogecoin_zk_err_t verify_e = dogecoin_zk_verify_proof(
                                     zk_payload, zk_payload_len, NULL, 0);
                                 const char* verify_status =
                                     (verify_e == DOGECOIN_ZK_OK) ? "PASSED" :
                                     (verify_e == DOGECOIN_ZK_ERR_VERIFY_FAIL) ? "FAILED" :
+                                    (verify_e == DOGECOIN_ZK_ERR_UNTRUSTED_KEY) ? "UNTRUSTED_KEY" :
                                     (verify_e == DOGECOIN_ZK_ERR_NOT_IMPLEMENTED ||
                                      verify_e == DOGECOIN_ZK_ERR_DELEGATED) ? "DELEGATED" :
                                     "ERROR";
                                 client->nodegroup->log_write_cb("[zk-commit] ZK verification %s at height=%d txpos=%u mode=%u err=%d\n",
                                     verify_status, pindex->height, i, (unsigned)matched_mode, (int)verify_e);
 
-                                /* Reveal succeeds when the proof verified in-process, OR
-                                   verification was delegated and the on-chain commit matched.
-                                   When the binding check ran AND came back as a mismatch we
-                                   refuse to log Reveal validated regardless of verify_e — a
-                                   binding mismatch means the proof was lifted from another
-                                   funding tx and replayed under this commit, which is the one
-                                   thing this SPV-side check exists to catch.  When the binding
-                                   check was skipped (legacy payload, decode failure, or the
-                                   cached TX_C wasn't available) we fall back to the previous
-                                   behaviour so v0 / pre-binding payloads still validate. */
-                                if ((verify_e == DOGECOIN_ZK_OK ||
-                                     verify_e == DOGECOIN_ZK_ERR_NOT_IMPLEMENTED ||
-                                     verify_e == DOGECOIN_ZK_ERR_DELEGATED) &&
-                                    zk_binding_state >= 0) {
-                                    client->nodegroup->log_write_cb("[zk-commit] Reveal validated: TX_R=%s commit=%s payload_len=%zu mode=%u height=%d\n",
-                                        txr_txid_hex, commit_hex, zk_payload_len, (unsigned)matched_mode, pindex->height);
-                                } else if (zk_binding_state < 0) {
+                                if (zk_binding_state < 0) {
                                     client->nodegroup->log_write_cb("[zk-commit] Reveal REJECTED (tx_binding mismatch): TX_R=%s commit=%s payload_len=%zu mode=%u height=%d\n",
                                         txr_txid_hex, commit_hex, zk_payload_len, (unsigned)matched_mode, pindex->height);
+                                } else {
+                                    client->nodegroup->log_write_cb("[zk-commit] Reveal not verified: trusted circuit/key policy and authenticated carrier linkage unavailable: TX_R=%s commit=%s height=%d\n",
+                                        txr_txid_hex, commit_hex, pindex->height);
                                 }
 
                                 /* Release the cached TX_C buffer we stashed before

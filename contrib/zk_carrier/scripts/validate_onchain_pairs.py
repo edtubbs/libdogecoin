@@ -1,16 +1,9 @@
 #!/usr/bin/env python3
 # contrib/zk_carrier/scripts/validate_onchain_pairs.py
 #
-# Independent on-chain validator for the libdogecoin ZK-carrier (Phase 1) draft
-# BIP examples.  Audit-grade: this script intentionally does NOT use libdogecoin
-# at all.  It speaks only to a public block explorer and snarkjs, so a reviewer
-# can confirm that the commit/reveal pairs cited in
-# doc/spec/bip-zk-carrier-commitments.mediawiki are
-#
-#   1. real on-chain transactions on Dogecoin mainnet (not synthetic),
-#   2. structurally valid ZKP1 carriers (TX_R reassembly succeeds),
-#   3. cryptographically bound (SHA256d(payload) == TX_C OP_RETURN commit32), and
-#   4. real ZK proofs (snarkjs accepts them under the provided verification key).
+# Diagnostic for the libdogecoin ZK-carrier examples. Explorer data is not
+# independently authenticated, and this script does not prove carrier linkage
+# or transaction binding. A successful proof check is not a validated reveal.
 #
 # Usage:
 #   pip install --user requests   # or use any HTTPS-capable env
@@ -20,15 +13,12 @@
 # Environment:
 #   SNARKJS         path to snarkjs binary (default: snarkjs on PATH)
 #   EXPLORER        base URL for raw-tx fetch  (default: api.blockchair.com/dogecoin)
-#   VK_GROTH16      path to verification_key.json     (default: contrib/zk_carrier/circuits/build/verification_key.json)
-#   VK_PLONK        path to verification_key_plonk.json (default: contrib/zk_carrier/circuits/build/verification_key_plonk.json)
+#   VK_GROTH16      independently trusted Groth16 verification key
+#   VK_PLONK        independently trusted PLONK verification key
+#   ZKC_TRUSTED_CIRCUIT_ID  expected circuit identifier (decimal or 0x-prefixed)
 #
-# The pairs and the expected commit32 / mode / payload_len values are taken
-# verbatim from the BIP "Mainnet Examples" section.  If a future spec edit
-# rotates the in-tree verification key, the corresponding pair is expected to
-# pass (1)-(3) but fail (4); that scenario is treated as a soft fail and is
-# reported under "vk-rotated, commitment-binding only" rather than as a hard
-# failure, mirroring the BIP's documented rotation policy.
+# The pairs and expected commitment values are taken from the BIP examples.
+# Missing or mismatched trusted keys do not count as successful verification.
 
 import hashlib
 import json
@@ -40,10 +30,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT      = Path(__file__).resolve().parents[3]
-BUILD_DIR = ROOT / "contrib/zk_carrier/circuits/build"
-VK_G16    = Path(os.environ.get("VK_GROTH16", BUILD_DIR / "verification_key.json"))
-VK_PLNK   = Path(os.environ.get("VK_PLONK",   BUILD_DIR / "verification_key_plonk.json"))
+VK_G16    = os.environ.get("VK_GROTH16")
+VK_PLNK   = os.environ.get("VK_PLONK")
+TRUSTED_CIRCUIT_ID = os.environ.get("ZKC_TRUSTED_CIRCUIT_ID")
 SNARKJS   = os.environ.get("SNARKJS") or shutil.which("snarkjs") or "snarkjs"
 EXPLORER  = os.environ.get("EXPLORER", "https://api.blockchair.com/dogecoin")
 WORK      = Path(os.environ.get("ZKC_VALIDATOR_WORKDIR", "/tmp/zkc_onchain_validator"))
@@ -278,8 +267,7 @@ PAIRS = [
     },
     # v1 self-contained reveals (vk embedded on-chain) — fresh cascade run
     # 2026-05-03 against funded address DDMpdcTrWnZT38tRMebbYzCSAgLSnVMqvr.
-    # For these pairs the validator MUST verify the proof using ONLY the vk
-    # bytes recovered from the TX_R reveal (no out-of-band vk channel).
+    # These historical pairs carry a key that must match the trusted key.
     {
         "tag": "G1", "system": "groth16",
         "tx_c": "b70bc69f574b3044972d52a9a6eb33f00c2ed909b7346994aceec0c412e18354",
@@ -294,11 +282,8 @@ PAIRS = [
     # its 3rd public input (witness_helper.py was invoked with
     # `--tx-binding-hex 00<31 bytes>` derived from `such tx_sighash32`
     # against the carrier-stripped TX_C), so lifting the (vk, proof) tuple
-    # onto an unrelated funding tx makes spvnode emit
-    # `[zk-commit] tx_binding mismatch` instead of `Reveal validated`.
-    # On-chain confirmation: both TX_C/TX_R landed in mainnet block 6205433
-    # at 2026-05-13T22:50:09Z; spvnode rescan reported
-    # `tx_binding match` + `Reveal validated` for both pairs.
+    # onto an unrelated funding tx can produce a tx_binding mismatch. The
+    # scanner's diagnostic does not authenticate prevouts or carrier linkage.
     {
         "tag": "Q1", "system": "plonk",
         "tx_c": "d0a099692c91bd2d069afbfa1334ec348e07d86381f97bbd891ff4a4732b4edc",
@@ -381,41 +366,35 @@ def validate(p):
     if proof_j.get("protocol") != p["system"]:
         return p["tag"], "FAIL", "embedded proof.protocol mismatch"
 
-    # 5) snarkjs verify — when the reveal is v1 (vk-included) the canonical
-    # path is to validate ENTIRELY from on-chain bytes: write the embedded vk
-    # to a temp file and run `snarkjs verify` against it.  This is the
-    # "everything for full validation is in the Reveal" property the spec
-    # asserts for v1 payloads.  v0 payloads still rely on the in-tree vk
-    # distributed out-of-band.
+    # 5) Verify only against the independently selected key and circuit.
+    vk_path = VK_G16 if p["system"] == "groth16" else VK_PLNK
+    if not vk_path or not TRUSTED_CIRCUIT_ID:
+        return p["tag"], "NOT-VERIFIED", "trusted key and circuit ID are required"
+    try:
+        expected_circuit = int(TRUSTED_CIRCUIT_ID, 0)
+    except ValueError:
+        return p["tag"], "FAIL", "invalid trusted circuit ID"
+    if z["circuit_id"] != expected_circuit:
+        return p["tag"], "FAIL", "circuit ID does not match trusted policy"
+    vk = Path(vk_path)
+    try:
+        trusted_vk = json.loads(vk.read_text())
+    except (OSError, ValueError):
+        return p["tag"], "FAIL", "cannot read trusted verification key"
     if z["vk_len"] > 0:
         try:
             vk_obj_embedded = json.loads(z["vk"].decode())
-        except Exception:
+        except (UnicodeDecodeError, ValueError):
             return p["tag"], "FAIL", "embedded vk is not valid JSON"
-        vk_embedded_path = WORK / f"_vk_embedded_{p['tag'].replace(' ', '_')}.json"
-        vk_embedded_path.parent.mkdir(parents=True, exist_ok=True)
-        vk_embedded_path.write_text(json.dumps(vk_obj_embedded))
-        ok_e, log_e = snarkjs_verify(p["system"], vk_embedded_path, pub_j, proof_j)
-        last_e = next((l for l in reversed(log_e.splitlines())
-                       if "snarkJS" in l or "ERROR" in l),
-                      log_e.splitlines()[-1] if log_e else "")
-        print(f"  snarkjs {p['system']} verify (vk=EMBEDDED reveal): "
-              f"{'OK' if ok_e else 'FAILED'}  | {last_e}")
-        if ok_e:
-            return p["tag"], "PASS", \
-                "full end-to-end verification (v1 self-contained reveal)"
-        # fall through and try the in-tree vk for diagnostic parity
-    vk = VK_G16 if p["system"] == "groth16" else VK_PLNK
+        if vk_obj_embedded != trusted_vk:
+            return p["tag"], "FAIL", "embedded key does not match trusted key"
     ok, log = snarkjs_verify(p["system"], vk, pub_j, proof_j)
     last = next((l for l in reversed(log.splitlines())
                  if "snarkJS" in l or "ERROR" in l), log.splitlines()[-1] if log else "")
     print(f"  snarkjs {p['system']} verify (vk={vk.name}): "
           f"{'OK' if ok else 'FAILED'}  | {last}")
     if ok:
-        return p["tag"], "PASS", "full end-to-end verification"
-    if p["vk_rotated_ok"]:
-        return p["tag"], "PASS-vk-rotated", \
-               "commitment binding + real proof bytes; vk rotated since publication"
+        return p["tag"], "PASS-PROOF", "proof verified under selected key; chain and carrier linkage not authenticated"
     return p["tag"], "FAIL", f"snarkjs rejected the on-chain proof: {last}"
 
 def main():
@@ -425,10 +404,10 @@ def main():
     print(f"vk plonk  : {VK_PLNK}")
     WORK.mkdir(parents=True, exist_ok=True)
     results = [validate(p) for p in PAIRS]
-    print("\n========= INDEPENDENT ON-CHAIN VALIDATION SUMMARY =========")
+    print("\n========= PROOF DIAGNOSTIC SUMMARY (NOT REVEAL VALIDATION) =========")
     for tag, status, note in results:
         print(f"  Pair {tag}: {status:18s} ({note})")
-    hard_fail = any(s == "FAIL" for _, s, _ in results)
+    hard_fail = any(s != "PASS-PROOF" for _, s, _ in results)
     sys.exit(1 if hard_fail else 0)
 
 if __name__ == "__main__":

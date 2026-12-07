@@ -331,6 +331,36 @@ static void test_zk_modes_dispatch(void)
     dogecoin_free(payload);
 }
 
+static void test_zk_verify_requires_trusted_key(void)
+{
+    const uint8_t public_inputs[] = "[]";
+    const uint8_t proof[] = "{}";
+    const uint8_t embedded_key[] = "{\"key\":\"untrusted\"}";
+    const uint8_t other_key[] = "{\"key\":\"different\"}";
+    uint8_t* payload = NULL;
+    size_t payload_len = 0;
+    u_assert_int_eq(dogecoin_zk_encode_payload(
+        DOGECOIN_ZK_MODE_GROTH16, 1, public_inputs, sizeof(public_inputs) - 1,
+        proof, sizeof(proof) - 1, embedded_key, sizeof(embedded_key) - 1,
+        &payload, &payload_len), DOGECOIN_ZK_OK);
+    u_assert_int_eq(dogecoin_zk_verify_proof(payload, payload_len, NULL, 0),
+                    DOGECOIN_ZK_ERR_UNTRUSTED_KEY);
+    u_assert_int_eq(dogecoin_zk_verify_proof(payload, payload_len,
+                    other_key, sizeof(other_key) - 1), DOGECOIN_ZK_ERR_UNTRUSTED_KEY);
+    u_assert_true(dogecoin_zk_verify_proof(payload, payload_len, embedded_key,
+                  sizeof(embedded_key) - 1) != DOGECOIN_ZK_ERR_UNTRUSTED_KEY);
+    dogecoin_free(payload);
+
+    u_assert_int_eq(dogecoin_zk_encode_payload(
+        DOGECOIN_ZK_MODE_GROTH16, 1, public_inputs, sizeof(public_inputs) - 1,
+        proof, sizeof(proof) - 1, NULL, 0, &payload, &payload_len), DOGECOIN_ZK_OK);
+    u_assert_int_eq(dogecoin_zk_verify_proof(payload, payload_len, NULL, 0),
+                    DOGECOIN_ZK_ERR_UNTRUSTED_KEY);
+    u_assert_true(dogecoin_zk_verify_proof(payload, payload_len, embedded_key,
+                  sizeof(embedded_key) - 1) != DOGECOIN_ZK_ERR_UNTRUSTED_KEY);
+    dogecoin_free(payload);
+}
+
 static void test_zk_prover_is_delegated(void)
 {
     /* libdogecoin's policy: proving never runs in-process. */
@@ -462,5 +492,6 @@ void test_zk_carrier(void)
     test_zk_carrier_tx_roundtrip();
     test_zk_tx_base_sighash_binding();
     test_zk_modes_dispatch();
+    test_zk_verify_requires_trusted_key();
     test_zk_prover_is_delegated();
 }

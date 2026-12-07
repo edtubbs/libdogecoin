@@ -73,6 +73,7 @@ const char* dogecoin_zk_strerror(dogecoin_zk_err_t err)
     case DOGECOIN_ZK_ERR_DELEGATED:       return "operation delegated to host (use snarkjs/rapidsnark)";
     case DOGECOIN_ZK_ERR_VERIFY_FAIL:     return "proof verification failed";
     case DOGECOIN_ZK_ERR_BAD_VERSION:     return "unknown ZK payload version";
+    case DOGECOIN_ZK_ERR_UNTRUSTED_KEY:   return "missing or mismatched trusted verification key";
     default:                              break;
     }
     return "unknown ZK carrier error";

@@ -115,7 +115,8 @@ typedef enum {
     DOGECOIN_ZK_ERR_NOT_IMPLEMENTED = -6, /* PLONK / STARK / disabled prover  */
     DOGECOIN_ZK_ERR_DELEGATED     = -7,   /* prover lives outside libdogecoin */
     DOGECOIN_ZK_ERR_VERIFY_FAIL   = -8,
-    DOGECOIN_ZK_ERR_BAD_VERSION   = -9    /* unrecognised payload version    */
+    DOGECOIN_ZK_ERR_BAD_VERSION   = -9,   /* unrecognised payload version    */
+    DOGECOIN_ZK_ERR_UNTRUSTED_KEY = -10   /* missing or mismatched trusted key */
 } dogecoin_zk_err_t;
 
 /*
@@ -317,11 +318,10 @@ LIBDOGECOIN_API dogecoin_zk_err_t dogecoin_zk_verify_groth16(
  * Verify any ZK payload by mode.  Dispatches to the proof-system specific
  * verifier above.  The payload's public inputs and proof bytes are passed
  * verbatim to the verifier (proof systems are responsible for their own
- * encoding — for snarkjs/Groth16 they are JSON).  When the payload itself
- * carries an embedded verification key (v1 layout) it is preferred over the
- * caller-supplied `vk_blob`; the externally-supplied vk is only used as a
- * fallback for legacy v0 payloads.  `vk_blob` may be NULL/0 when the payload
- * is v1, which is the recommended self-contained-reveal flow.
+ * encoding — for snarkjs/Groth16 they are JSON). For Groth16, `vk_blob`
+ * must be a caller-trusted key; an embedded key must match it byte-for-byte.
+ * Callers must also decode and check the mode and circuit_id against their
+ * own policy. A commitment to an embedded key does not establish trust.
  */
 LIBDOGECOIN_API dogecoin_zk_err_t dogecoin_zk_verify_proof(
     const uint8_t* payload,

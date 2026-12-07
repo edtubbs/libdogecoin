@@ -1125,7 +1125,7 @@ zk_proof_len: 804
 ./spvnode -d -p -b scan
 ```
 
-This reassembles every `ZKP1` reveal that matches a previously seen `OP_RETURN DZKC` commitment and emits deterministic `[zk-commit]` log lines (`Pending` → `Valid` → `Reveal validated`). Cryptographic proof checks use the verification key embedded in the reveal payload when an in-process verifier is available; otherwise the proof check is delegated to external tooling such as `snarkjs`.
+This reassembles `ZKP1` payloads matching a previously seen `OP_RETURN DZKC` commitment and reports `Commitment match` and `Reveal not verified`. A match does not authenticate the proof, circuit, or carrier linkage. Proof verification requires an independently trusted key and circuit policy.
 
 ### End-to-end mainnet runs
 

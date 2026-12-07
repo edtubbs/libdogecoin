@@ -65,7 +65,7 @@
 #     sendtx → wait), recording (iter, tx_c, tx_r, commit, payload_bytes, utc)
 #     into manifest.tsv;
 #   * launches one spvnode rescan over the full height range, which emits the
-#     fully-decoded ZKP1 reveal fields and "Reveal validated" lines into the log.
+#     decoded ZKP1 fields and commitment-match diagnostics into the log.
 #
 # Honest deferred operations: the script never silently fakes confirmations —
 # if an explorer poll times out or sendtx returns a non-relay status, that
@@ -111,12 +111,12 @@ CIRCUIT_ID="${CIRCUIT_ID:-1}"
 #     resulting .zkey/verification_key.json carry "protocol":"plonk";
 #   * passes --proof-system plonk to witness_helper.py, which switches
 #     snarkjs to `plonk fullprove` and stamps mode=1 in the ZKP1 payload;
-#   * after spvnode emits "[zk-commit] Reveal validated" for each pair, the
+#   * after spvnode reports commitment matches, the
 #     post-spvnode block at the bottom of this script invokes
 #     `snarkjs plonk verify $VKEY public.json proof.json` end-to-end against
 #     the saved per-iteration proof artefacts and tees the verifier output
 #     into the curated mainnet log.  This implements the documented
-#     "external verifier invoked after spvnode validates the reveal" flow.
+#     external proof-checking demonstration (not reveal authentication).
 PROOF_SYSTEM="${PROOF_SYSTEM:-groth16}"
 case "$PROOF_SYSTEM" in
     groth16) ZK_MODE_BYTE=0 ;;
@@ -563,7 +563,7 @@ for ((iter=1; iter<=N; iter++)); do
     # visibility between them.  TX_R spends TX_C's carrier outputs, so peers
     # accept it as a chained mempool descendant of TX_C and both land in the
     # mempool back-to-back; spvnode then scans the resulting block(s)
-    # simultaneously and emits "[zk-commit] Pending" + "Reveal validated"
+    # simultaneously and emits "[zk-commit] Pending" + "Commitment match"
     # for the same pair without any per-tx human latency.  This is the
     # documented "send commitment and reveal sequentially so we can scan
     # them simultaneously" flow (see doc/spec/bip-zk-carrier-commitments.mediawiki).
@@ -617,21 +617,18 @@ info "Launching spvnode for on-chain full-set validation → $SPV_LOG"
 SPV_PID=$!
 echo "$SPV_PID" > "$WORK/spvnode.pid"
 
-# Wait until we have collected one Reveal-validated line per pair, or the
-# timeout fires.  We use "Reveal validated" rather than "ZK verification
-# PASSED" because that line is emitted for both groth16 (PASSED) and plonk
-# (DELEGATED — verifier delegated to the external `snarkjs plonk verify`
-# step below) — exactly the post-spvnode hand-off this script implements.
+# Wait for one commitment match per pair. This is not proof or carrier
+# linkage verification.
 SPV_DEADLINE=$(( $(date +%s) + ${SPV_TIMEOUT:-3600} ))
 while true; do
-    VALIDATED_LINES=$(grep -c "Reveal validated" "$SPV_LOG" 2>/dev/null | head -n1 | tr -d '[:space:]')
+    VALIDATED_LINES=$(grep -cF "[zk-commit] Commitment match" "$SPV_LOG" 2>/dev/null | head -n1 | tr -d '[:space:]')
     [ -z "$VALIDATED_LINES" ] && VALIDATED_LINES=0
     if [ "$VALIDATED_LINES" -ge "$N" ]; then
-        success "spvnode emitted $VALIDATED_LINES Reveal-validated lines (>= N=$N)"
+        success "spvnode emitted $VALIDATED_LINES commitment-match lines (>= N=$N); proofs are not verified by the scanner"
         break
     fi
     if [ "$(date +%s)" -ge "$SPV_DEADLINE" ]; then
-        warn "spvnode rescan timeout: $VALIDATED_LINES/$N Reveal-validated lines collected"
+        warn "spvnode rescan timeout: $VALIDATED_LINES/$N commitment-match lines collected"
         break
     fi
     sleep 30
@@ -643,17 +640,15 @@ kill -9 "$SPV_PID" 2>/dev/null || true
 # ----------------- Post-spvnode external verifier (PLONK / groth16) -----------
 # Per the documented flow, `snarkjs <system> verify` is the canonical
 # "external verifier".  For groth16 it is a sanity backstop (libdogecoin
-# may also have run an in-process verification when linked against
-# rapidsnark/mcl); for plonk it is the *primary* cryptographic check, and
-# it MUST be invoked end-to-end AFTER spvnode has emitted "Reveal
-# validated" for the corresponding pair.  We iterate over the manifest,
+# may have an in-process verifier available); for plonk it is the *primary*
+# cryptographic check. We iterate over the manifest,
 # and for every iteration with a saved proof.json/public.json we re-run
 # the verifier against the committed verification_key.json and tee the
 # raw verifier output into the curated log so an auditor can replay it.
 EXT_VERIFY_LOG="$WORK/external_verifier.log"
 {
     echo "==============================================================================="
-    echo "External verifier ($PROOF_SYSTEM) — invoked AFTER spvnode reveal validation"
+    echo "External verifier ($PROOF_SYSTEM) — invoked after spvnode commitment matching"
     echo "  vkey:  $VKEY"
     echo "  vkey_sha256: $(sha256sum "$VKEY" | awk '{print $1}')"
     echo "==============================================================================="
@@ -670,11 +665,11 @@ for ((iter=1; iter<=N; iter++)); do
         continue
     fi
     TX_R_TXID=$(tr -d '[:space:]' < "$TX_R_TXID_FILE" 2>/dev/null || true)
-    SPV_REVEAL_LINE=$(grep -E "Reveal validated.*${TX_R_TXID:-DOES_NOT_MATCH}" "$SPV_LOG" 2>/dev/null | tail -n1 || true)
+    SPV_REVEAL_LINE=$(grep -F "[zk-commit] Commitment match" "$SPV_LOG" 2>/dev/null | grep -F "${TX_R_TXID:-DOES_NOT_MATCH}" | tail -n1 || true)
     if [ -z "$SPV_REVEAL_LINE" ]; then
-        echo "[iter $iter] WARN — spvnode did not emit Reveal-validated for tx_r=$TX_R_TXID; running external verifier anyway" >> "$EXT_VERIFY_LOG"
+        echo "[iter $iter] WARN — spvnode did not match the commitment for tx_r=$TX_R_TXID; running external verifier anyway" >> "$EXT_VERIFY_LOG"
     else
-        echo "[iter $iter] spvnode-validated → $SPV_REVEAL_LINE" >> "$EXT_VERIFY_LOG"
+        echo "[iter $iter] spvnode commitment match → $SPV_REVEAL_LINE" >> "$EXT_VERIFY_LOG"
     fi
     info "[ext-verify iter=$iter] snarkjs $PROOF_SYSTEM verify $VKEY $PUBLIC_JSON $PROOF_JSON"
     EXT_OUT=$(snarkjs "$PROOF_SYSTEM" verify "$VKEY" "$PUBLIC_JSON" "$PROOF_JSON" 2>&1; echo "__rc=$?")

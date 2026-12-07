@@ -1247,7 +1247,8 @@ typedef enum {
     DOGECOIN_ZK_ERR_NOT_IMPLEMENTED = -6,
     DOGECOIN_ZK_ERR_DELEGATED       = -7,
     DOGECOIN_ZK_ERR_VERIFY_FAIL     = -8,
-    DOGECOIN_ZK_ERR_BAD_VERSION     = -9
+    DOGECOIN_ZK_ERR_BAD_VERSION     = -9,
+    DOGECOIN_ZK_ERR_UNTRUSTED_KEY   = -10
 } dogecoin_zk_err_t;
 
 /* Encode a proof + public inputs (and optional verification key) into the
@@ -1359,9 +1360,9 @@ dogecoin_zk_err_t dogecoin_zk_verify_groth16(
     const uint8_t* proof_json,
     size_t proof_json_len);
 
-/* Verify any ZK payload by mode, dispatching to the proof-system specific
-   verifier.  v1 payloads carry their own vk and ignore `vk_blob`; for v0
-   payloads the caller-supplied vk_blob is used. */
+/* Verify a ZK payload using a caller-trusted Groth16 key. Any embedded key
+   must match it byte-for-byte. Callers must check mode and circuit_id
+   against their policy before accepting a proof. */
 dogecoin_zk_err_t dogecoin_zk_verify_proof(
     const uint8_t* payload,
     size_t payload_len,
