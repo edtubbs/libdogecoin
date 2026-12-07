@@ -1,0 +1,241 @@
+=== Original unabridged sendtx output: pqc-mainnet-run/prepare ===
+Start broadcasting transaction: 344406505a656016fa6b07cfa4c8336384a2a9587b55ca8691dce303ba78a427 with timeout 45 seconds
+Trying to connect to nodes...
+Successfully connected to peer 3 (97.115.199.140)
+tx successfully sent to node 3
+Successfully connected to peer 7 (170.64.103.213)
+Successfully connected to peer 1 (108.242.191.225)
+Successfully connected to peer 4 (148.113.228.144)
+Successfully connected to peer 2 (34.92.26.121)
+Successfully connected to peer 6 (178.63.139.172)
+Successfully connected to peer 8 (89.250.71.28)
+Successfully connected to peer 10 (157.90.130.224)
+Successfully connected to peer 9 (63.143.39.126)
+Successfully connected to peer 5 (37.27.104.83)
+tx successfully sent to node 7
+tx successfully sent to node 4
+tx successfully sent to node 1
+tx successfully sent to node 2
+tx successfully sent to node 6
+tx successfully sent to node 8
+tx successfully sent to node 9
+tx successfully sent to node 5
+tx successfully sent to node 10
+
+
+Result:
+=============
+Max nodes to connect to: 10
+Successfully connected to nodes: 10
+Informed nodes: 10
+Requested from nodes: 10
+Seen on other nodes: 0
+
+Error: The transaction was not relayed back. Your transaction is very likely invalid (or was already broadcasted and picked up by an invalid node)
+
+=== Original unabridged sendtx output: pqc-mainnet-run-resume/falcon-txc ===
+Start broadcasting transaction: 9b9eb8d259db6086bc625dbd59b328a0c599ba63ff4e7c460ebfd0eb5c6c84a3 with timeout 45 seconds
+Trying to connect to nodes...
+Successfully connected to peer 6 (24.219.146.50)
+Successfully connected to peer 3 (108.234.193.105)
+Successfully connected to peer 10 (167.99.179.226)
+Successfully connected to peer 9 (18.183.224.63)
+Successfully connected to peer 5 (104.248.81.232)
+Successfully connected to peer 4 (5.9.68.211)
+Successfully connected to peer 2 (37.27.171.219)
+Successfully connected to peer 7 (13.228.138.193)
+Successfully connected to peer 8 (194.233.65.194)
+Successfully connected to peer 1 (144.6.50.249)
+tx successfully sent to node 3
+tx successfully sent to node 6
+tx successfully sent to node 10
+tx successfully sent to node 9
+tx successfully sent to node 2
+tx successfully sent to node 7
+tx successfully sent to node 4
+tx successfully sent to node 8
+tx successfully sent to node 5
+tx successfully sent to node 1
+
+
+Result:
+=============
+Max nodes to connect to: 10
+Successfully connected to nodes: 10
+Informed nodes: 10
+Requested from nodes: 10
+Seen on other nodes: 0
+
+Error: The transaction was not relayed back. Your transaction is very likely invalid (or was already broadcasted and picked up by an invalid node)
+
+=== Original unabridged sendtx output: pqc-mainnet-run-resume/falcon-txr ===
+Start broadcasting transaction: ce4b64cf60a1cfa549acc24512bb68393f6b9ced86053e43ac578ef4eb46bfd1 with timeout 45 seconds
+Trying to connect to nodes...
+Successfully connected to peer 3 (108.234.193.105)
+Successfully connected to peer 6 (24.219.146.50)
+Successfully connected to peer 10 (167.99.179.226)
+Successfully connected to peer 9 (18.183.224.63)
+Successfully connected to peer 5 (104.248.81.232)
+Successfully connected to peer 4 (5.9.68.211)
+Successfully connected to peer 2 (37.27.171.219)
+Successfully connected to peer 8 (194.233.65.194)
+Successfully connected to peer 7 (13.228.138.193)
+Successfully connected to peer 1 (144.6.50.249)
+tx successfully sent to node 6
+tx successfully sent to node 3
+tx successfully sent to node 10
+tx successfully sent to node 9
+tx successfully sent to node 4
+tx successfully sent to node 2
+tx successfully sent to node 5
+tx successfully sent to node 7
+tx successfully sent to node 8
+tx successfully sent to node 1
+
+
+Result:
+=============
+Max nodes to connect to: 10
+Successfully connected to nodes: 10
+Informed nodes: 10
+Requested from nodes: 10
+Seen on other nodes: 0
+
+Error: The transaction was not relayed back. Your transaction is very likely invalid (or was already broadcasted and picked up by an invalid node)
+
+=== Original unabridged sendtx output: pqc-mainnet-run-resume2/mldsa44-txc ===
+Start broadcasting transaction: c885a52248c3dc30a634c026ae6be7d85df34f2fa2655ee001a4765cac348966 with timeout 45 seconds
+Trying to connect to nodes...
+Successfully connected to peer 2 (51.79.1.223)
+Successfully connected to peer 5 (66.151.242.154)
+Successfully connected to peer 9 (54.75.99.127)
+Successfully connected to peer 10 (51.68.25.30)
+Successfully connected to peer 1 (31.172.68.217)
+Successfully connected to peer 8 (109.205.181.171)
+Successfully connected to peer 7 (95.141.35.117)
+Successfully connected to peer 6 (135.181.231.112)
+Successfully connected to peer 4 (37.27.25.68)
+Successfully connected to peer 3 (65.109.158.58)
+tx successfully sent to node 2
+tx successfully sent to node 5
+tx successfully sent to node 9
+tx successfully sent to node 10
+tx successfully sent to node 7
+tx successfully sent to node 3
+tx successfully sent to node 6
+tx successfully sent to node 4
+tx successfully sent to node 1
+tx successfully sent to node 8
+
+
+Result:
+=============
+Max nodes to connect to: 10
+Successfully connected to nodes: 10
+Informed nodes: 10
+Requested from nodes: 10
+Seen on other nodes: 0
+
+Error: The transaction was not relayed back. Your transaction is very likely invalid (or was already broadcasted and picked up by an invalid node)
+
+=== Original unabridged sendtx output: pqc-mainnet-run-resume2/mldsa44-txr ===
+Start broadcasting transaction: 3a8aae4c79dc8569777b917a5866c3f7a0aa0d9e2fde01ae05a62ac9bf87367c with timeout 45 seconds
+Trying to connect to nodes...
+Successfully connected to peer 2 (51.79.1.223)
+Successfully connected to peer 5 (66.151.242.154)
+Successfully connected to peer 9 (54.75.99.127)
+Successfully connected to peer 10 (51.68.25.30)
+Successfully connected to peer 1 (31.172.68.217)
+Successfully connected to peer 7 (95.141.35.117)
+Successfully connected to peer 4 (37.27.25.68)
+Successfully connected to peer 8 (109.205.181.171)
+Successfully connected to peer 6 (135.181.231.112)
+Successfully connected to peer 3 (65.109.158.58)
+tx successfully sent to node 2
+tx successfully sent to node 5
+tx successfully sent to node 10
+tx successfully sent to node 9
+tx successfully sent to node 7
+tx successfully sent to node 3
+tx successfully sent to node 8
+tx successfully sent to node 6
+tx successfully sent to node 1
+
+
+Result:
+=============
+Max nodes to connect to: 10
+Successfully connected to nodes: 10
+Informed nodes: 10
+Requested from nodes: 9
+Seen on other nodes: 0
+
+Error: The transaction was not relayed back. Your transaction is very likely invalid (or was already broadcasted and picked up by an invalid node)
+
+=== Original unabridged sendtx output: pqc-mainnet-run-resume2/raccoong-txc ===
+Start broadcasting transaction: c651e74aa858bb6f3ad7eea57ef3c11f20105c81af0f56845f21d2968c40d420 with timeout 45 seconds
+Trying to connect to nodes...
+Successfully connected to peer 2 (51.79.1.223)
+Successfully connected to peer 5 (66.151.242.154)
+Successfully connected to peer 9 (54.75.99.127)
+Successfully connected to peer 10 (51.68.25.30)
+Successfully connected to peer 1 (31.172.68.217)
+Successfully connected to peer 3 (65.109.158.58)
+Successfully connected to peer 6 (135.181.231.112)
+Successfully connected to peer 4 (37.27.25.68)
+Successfully connected to peer 11 (52.16.18.241)
+Successfully connected to peer 8 (109.205.181.171)
+Successfully connected to peer 7 (95.141.35.117)
+tx successfully sent to node 2
+tx successfully sent to node 9
+tx successfully sent to node 4
+tx successfully sent to node 3
+tx successfully sent to node 10
+tx successfully sent to node 1
+tx successfully sent to node 6
+tx successfully sent to node 11
+tx successfully sent to node 8
+node 7 has the tx
+tx successfully seen on node 7
+
+
+Result:
+=============
+Max nodes to connect to: 10
+Successfully connected to nodes: 11
+Informed nodes: 10
+Requested from nodes: 9
+Seen on other nodes: 1
+
+=== Original unabridged sendtx output: pqc-mainnet-run-resume2/raccoong-txr ===
+Start broadcasting transaction: 2faedcfed343d166a9f1b1a935c102be19ec5b0cba395c305188d12bb9be57e4 with timeout 45 seconds
+Trying to connect to nodes...
+Successfully connected to peer 2 (51.79.1.223)
+Successfully connected to peer 5 (66.151.242.154)
+Successfully connected to peer 9 (54.75.99.127)
+Successfully connected to peer 10 (51.68.25.30)
+Successfully connected to peer 1 (31.172.68.217)
+Successfully connected to peer 7 (95.141.35.117)
+Successfully connected to peer 6 (135.181.231.112)
+Successfully connected to peer 3 (65.109.158.58)
+Successfully connected to peer 4 (37.27.25.68)
+Successfully connected to peer 8 (109.205.181.171)
+tx successfully sent to node 2
+tx successfully sent to node 5
+tx successfully sent to node 9
+tx successfully sent to node 3
+tx successfully sent to node 7
+tx successfully sent to node 6
+tx successfully sent to node 1
+tx successfully sent to node 8
+
+
+Result:
+=============
+Max nodes to connect to: 10
+Successfully connected to nodes: 10
+Informed nodes: 10
+Requested from nodes: 8
+Seen on other nodes: 0
+
+Error: The transaction was not relayed back. Your transaction is very likely invalid (or was already broadcasted and picked up by an invalid node)

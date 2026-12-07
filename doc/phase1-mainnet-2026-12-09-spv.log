@@ -1,0 +1,2636 @@
+=== Original unabridged SPV output: pqc-mainnet-run ===
+DEBUG: [oqs] falcon_512=enabled falcon_1024=disabled ml_dsa_44=enabled (liboqs)
+DEBUG: [raccoon_g] raccoon_g_44=enabled (in-tree)
+HTTP server initialized on port 36853
+DEBUG: HTTP server initialized
+address: DP1gab2Vu5PkYru6rQRH5Ntg3sMNoYpwCo
+Filtered block mode disabled (use -g/--filtered_blocks to enable)
+
+Connected 0 headers, now at height: 0
+done
+Discover peers...
+Connecting to the p2p network...
+Press CTRL+C or send SIGINT/SIGTERM to disconnect.
+DEBUG: Trying to connect to 1...
+DEBUG: Trying to connect to 2...
+DEBUG: Trying to connect to 3...
+DEBUG: Trying to connect to 4...
+DEBUG: Trying to connect to 5...
+DEBUG: Trying to connect to 6...
+DEBUG: Trying to connect to 7...
+DEBUG: Trying to connect to 8...
+DEBUG: Trying to connect to 9...
+DEBUG: Trying to connect to 10...
+DEBUG: Event callback on node 3
+DEBUG: Successful connected to node 3.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 3: version
+DEBUG: Connected nodes: 1
+DEBUG: received command from node 3: version
+DEBUG: Connected to node 3: /Shibetoshi:1.14.3/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 3: verack
+DEBUG: received command from node 3: verack
+DEBUG: sending message to node 3: sendcmpct
+DEBUG: sending message to node 3: getblocks
+DEBUG: Event callback on node 1
+DEBUG: Successful connected to node 1.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 1: version
+DEBUG: Connected nodes: 2
+DEBUG: Event callback on node 7
+DEBUG: Successful connected to node 7.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 7: version
+DEBUG: Connected nodes: 3
+DEBUG: received command from node 3: sendheaders
+DEBUG: received command from node 3: sendcmpct
+DEBUG: received command from node 3: ping
+DEBUG: sending message to node 3: pong
+DEBUG: received command from node 3: addr
+DEBUG: received command from node 3: feefilter
+DEBUG: received command from node 3: inv
+DEBUG: Get inv request with 21 items
+DEBUG: Requesting 21 blocks
+DEBUG: sending message to node 3: getdata
+DEBUG: Event callback on node 4
+DEBUG: Successful connected to node 4.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 4: version
+DEBUG: Connected nodes: 4
+DEBUG: received command from node 7: version
+DEBUG: Connected to node 7: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 7: verack
+DEBUG: received command from node 7: verack
+DEBUG: sending message to node 7: sendcmpct
+DEBUG: received command from node 1: version
+DEBUG: Connected to node 1: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 1: verack
+DEBUG: received command from node 1: verack
+DEBUG: sending message to node 1: sendcmpct
+DEBUG: received command from node 4: version
+DEBUG: Connected to node 4: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 4: verack
+DEBUG: received command from node 4: verack
+DEBUG: sending message to node 4: sendcmpct
+DEBUG: Event callback on node 2
+DEBUG: Successful connected to node 2.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 2: version
+DEBUG: Connected nodes: 5
+DEBUG: Event callback on node 6
+DEBUG: Successful connected to node 6.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 6: version
+DEBUG: Connected nodes: 6
+DEBUG: Event callback on node 9
+DEBUG: Successful connected to node 9.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 9: version
+DEBUG: Connected nodes: 7
+DEBUG: received command from node 3: block
+d1f28904e910a916741b02ed450071639a640352cb847e3604bc2c1b3b20832a|6491751|2026-12-09 20:12:58|1364
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+f1a4f71ce7d300980d718a4920da3022db5993a54f1940e7757934b681fc7465|6491752|2026-12-09 20:13:11|1205
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: Event callback on node 8
+DEBUG: Successful connected to node 8.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 8: version
+DEBUG: Connected nodes: 8
+DEBUG: received command from node 3: block
+a9189e9c85ee9b32675dda01608896efb2d2cfc49df9dbf039aaaaf745c5cceb|6491753|2026-12-09 20:15:02|10025
+DEBUG: Start parsing 37 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: Event callback on node 10
+DEBUG: Successful connected to node 10.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 10: version
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 7: sendheaders
+DEBUG: received command from node 7: sendcmpct
+DEBUG: received command from node 7: ping
+DEBUG: sending message to node 7: pong
+DEBUG: received command from node 7: addr
+DEBUG: received command from node 7: feefilter
+DEBUG: received command from node 1: sendheaders
+DEBUG: received command from node 1: sendcmpct
+DEBUG: received command from node 1: ping
+DEBUG: sending message to node 1: pong
+DEBUG: received command from node 1: addr
+DEBUG: received command from node 1: feefilter
+DEBUG: Event callback on node 5
+DEBUG: Successful connected to node 5.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 5: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 3: block
+bbeb004c432e03fc5bfd18edd7646416f7e7feda8a94198fd50634fc659fccf4|6491754|2026-12-09 20:15:50|33150
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+5ac8306eacb75bef313098b76ff48e641880a7104cc0463994cc2ae16d651947|6491755|2026-12-09 20:16:01|18095
+DEBUG: Start parsing 35 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+341949e7b2f0969e04f660a63390527a775c00d6963b9f4572306a66fe4af196|6491756|2026-12-09 20:16:34|4853
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 4: sendheaders
+DEBUG: received command from node 4: sendcmpct
+DEBUG: received command from node 4: ping
+DEBUG: sending message to node 4: pong
+DEBUG: received command from node 4: addr
+DEBUG: received command from node 4: feefilter
+DEBUG: received command from node 3: block
+697ea56d7ababfce1a6595f7bcaabb4b11f128070b93bd9800b0093cddfcad04|6491757|2026-12-09 20:22:23|128219
+DEBUG: Start parsing 306 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+eec12f44fba88ae130f5dded8fc7568ac05abfe54f9820f89b1de5f1d1aa2462|6491758|2026-12-09 20:23:47|5461
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+5a85198f93b29bab9c1f51e73613d7285e02699006ba7038e049a856077b4906|6491759|2026-12-09 20:26:33|44556
+DEBUG: Start parsing 54 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+c4e8a09d3ed046f827e3ec754e056d3ba9d6ba8bb500fbb23bd456f53de88f04|6491760|2026-12-09 20:28:17|10867
+DEBUG: Start parsing 32 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+73e0aef8d0389ee89faa7e03a1d4b6b737fedae2c615d37923ede8e9fe915e23|6491761|2026-12-09 20:28:39|899
+DEBUG: Start parsing 1 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+85bbf58b8e7170e498b2b90ffe5ab3df7e62e9f5a02188bd7544e0c476adf115|6491762|2026-12-09 20:28:43|1186
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+b836d53f6f285dd8f1fea9e17f50f33b397c659aaaf47767e1f8585b457a1b12|6491763|2026-12-09 20:29:32|9029
+DEBUG: Start parsing 26 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+79e59d5e4b414792a629e486d1498b14104515b1d4d4fbdc7dd5edaf8ee3e3f9|6491764|2026-12-09 20:31:05|34344
+DEBUG: Start parsing 14 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+7768c34f8853e4864e378aa26691fb64791e4caf33400a9f847c793ae20ab578|6491765|2026-12-09 20:31:56|23809
+DEBUG: Start parsing 50 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+3b92c07359304b660acc85c007ddcff8d0d4b723af27f6d8f92043d2cec77c0a|6491766|2026-12-09 20:32:10|1079
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+b89db710b67cdf342d7b1714512113d2689af4dd457fd292e603379adcb4126c|6491767|2026-12-09 20:32:54|2092
+DEBUG: Start parsing 5 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+cc242a3b3eb619c4b180470eb25ee72c7e8c4631e5b3921db96a41f040a03e27|6491768|2026-12-09 20:33:01|66515
+DEBUG: Start parsing 230 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+cddd4ec92d8f1ac38ed3c82b852f1aa17c7ad8034d5c7012d9350663c7137b8c|6491769|2026-12-09 20:33:38|3363
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+5cf23593a962f2dedec54e9d075dbc1fc30603828d0abc83e41e087b3d92061e|6491770|2026-12-09 20:35:07|5136
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: block
+88f9d992107f9c266ad529c2e3394be0fa97a129a2f7b5334c15a9305a51fdc5|6491771|2026-12-09 20:35:35|2342
+DEBUG: Start parsing 8 transactions...
+DEBUG: done (took 0 secs)
+Sync completed, at height 6491771
+Waiting for new blocks or relevant transactions...
+DEBUG: received command from node 2: version
+DEBUG: Connected to node 2: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 2: verack
+DEBUG: received command from node 2: verack
+DEBUG: sending message to node 2: sendcmpct
+DEBUG: received command from node 6: version
+DEBUG: Connected to node 6: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 6: verack
+DEBUG: received command from node 6: verack
+DEBUG: sending message to node 6: sendcmpct
+DEBUG: received command from node 9: version
+DEBUG: Connected to node 9: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 9: verack
+DEBUG: received command from node 9: verack
+DEBUG: sending message to node 9: sendcmpct
+DEBUG: received command from node 8: version
+DEBUG: Connected to node 8: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 8: verack
+DEBUG: received command from node 8: verack
+DEBUG: sending message to node 8: sendcmpct
+DEBUG: received command from node 10: version
+DEBUG: Connected to node 10: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 10: verack
+DEBUG: received command from node 10: verack
+DEBUG: sending message to node 10: sendcmpct
+DEBUG: received command from node 5: version
+DEBUG: Connected to node 5: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 5: verack
+DEBUG: received command from node 5: verack
+DEBUG: sending message to node 5: sendcmpct
+DEBUG: received command from node 2: sendheaders
+DEBUG: received command from node 2: sendcmpct
+DEBUG: received command from node 2: ping
+DEBUG: sending message to node 2: pong
+DEBUG: received command from node 2: addr
+DEBUG: received command from node 2: feefilter
+DEBUG: received command from node 6: sendheaders
+DEBUG: received command from node 6: sendcmpct
+DEBUG: received command from node 6: ping
+DEBUG: sending message to node 6: pong
+DEBUG: received command from node 6: addr
+DEBUG: received command from node 6: feefilter
+DEBUG: received command from node 9: sendheaders
+DEBUG: received command from node 9: sendcmpct
+DEBUG: received command from node 9: ping
+DEBUG: sending message to node 9: pong
+DEBUG: received command from node 9: addr
+DEBUG: received command from node 9: feefilter
+DEBUG: received command from node 8: sendheaders
+DEBUG: received command from node 8: sendcmpct
+DEBUG: received command from node 8: ping
+DEBUG: sending message to node 8: pong
+DEBUG: received command from node 8: addr
+DEBUG: received command from node 8: feefilter
+DEBUG: received command from node 10: sendheaders
+DEBUG: received command from node 10: sendcmpct
+DEBUG: received command from node 10: ping
+DEBUG: sending message to node 10: pong
+DEBUG: received command from node 10: addr
+DEBUG: received command from node 10: feefilter
+DEBUG: received command from node 5: sendheaders
+DEBUG: received command from node 5: sendcmpct
+DEBUG: received command from node 5: ping
+DEBUG: sending message to node 5: pong
+DEBUG: received command from node 5: addr
+DEBUG: received command from node 5: feefilter
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 88f9d992107f9c266ad529c2e3394be0fa97a129a2f7b5334c15a9305a51fdc5
+chaintip height: 6491771
+DEBUG: sending message to node 1: ping
+DEBUG: sending message to node 3: ping
+DEBUG: sending message to node 10: ping
+DEBUG: sending message to node 9: ping
+DEBUG: sending message to node 8: ping
+DEBUG: sending message to node 7: ping
+DEBUG: sending message to node 6: ping
+DEBUG: sending message to node 5: ping
+DEBUG: sending message to node 4: ping
+DEBUG: sending message to node 2: ping
+DEBUG: received command from node 3: pong
+DEBUG: received command from node 7: pong
+DEBUG: received command from node 1: pong
+DEBUG: received command from node 4: pong
+DEBUG: received command from node 2: pong
+DEBUG: received command from node 6: pong
+DEBUG: received command from node 9: pong
+DEBUG: received command from node 8: pong
+DEBUG: received command from node 10: pong
+DEBUG: received command from node 5: pong
+DEBUG: Event callback on node 6
+DEBUG: Disconnected from the remote peer 6.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 11...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 9
+DEBUG: Event callback on node 8
+DEBUG: Disconnected from the remote peer 8.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 12...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 8
+DEBUG: Event callback on node 11
+DEBUG: Successful connected to node 11.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 11: version
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 11: version
+DEBUG: Connected to node 11: /Shibetoshi:1.14.9/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 11: verack
+DEBUG: received command from node 11: verack
+DEBUG: sending message to node 11: sendcmpct
+DEBUG: received command from node 11: sendheaders
+DEBUG: received command from node 11: sendcmpct
+DEBUG: received command from node 11: ping
+DEBUG: sending message to node 11: pong
+DEBUG: received command from node 11: addr
+DEBUG: received command from node 11: feefilter
+DEBUG: Event callback on node 12
+DEBUG: Successful connected to node 12.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 12: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 12: version
+DEBUG: Connected to node 12: /Shibetoshi:1.14.5/ (6491771) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 12: verack
+DEBUG: received command from node 12: verack
+DEBUG: sending message to node 12: sendcmpct
+DEBUG: received command from node 12: sendheaders
+DEBUG: received command from node 12: sendcmpct
+DEBUG: received command from node 12: ping
+DEBUG: sending message to node 12: pong
+DEBUG: received command from node 12: addr
+DEBUG: received command from node 12: feefilter
+Disconnecting...
+DEBUG: Disconnect node 1
+DEBUG: Disconnect node 2
+DEBUG: Disconnect node 3
+DEBUG: Disconnect node 4
+DEBUG: Disconnect node 5
+DEBUG: Disconnect node 7
+DEBUG: Disconnect node 9
+DEBUG: Disconnect node 10
+DEBUG: Disconnect node 11
+DEBUG: Disconnect node 12
+done
+
+=== Original unabridged SPV output: pqc-mainnet-run-resume ===
+DEBUG: [oqs] falcon_512=enabled falcon_1024=disabled ml_dsa_44=enabled (liboqs)
+DEBUG: [raccoon_g] raccoon_g_44=enabled (in-tree)
+HTTP server initialized on port 41737
+DEBUG: HTTP server initialized
+address: DP1gab2Vu5PkYru6rQRH5Ntg3sMNoYpwCo
+Filtered block mode disabled (use -g/--filtered_blocks to enable)
+
+Connected 0 headers, now at height: 0
+done
+Discover peers...
+Connecting to the p2p network...
+Press CTRL+C or send SIGINT/SIGTERM to disconnect.
+DEBUG: Trying to connect to 1...
+DEBUG: Trying to connect to 2...
+DEBUG: Trying to connect to 3...
+DEBUG: Trying to connect to 4...
+DEBUG: Trying to connect to 5...
+DEBUG: Trying to connect to 6...
+DEBUG: Trying to connect to 7...
+DEBUG: Trying to connect to 8...
+DEBUG: Trying to connect to 9...
+DEBUG: Trying to connect to 10...
+DEBUG: Event callback on node 8
+DEBUG: Successful connected to node 8.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 8: version
+DEBUG: Connected nodes: 1
+DEBUG: Event callback on node 1
+DEBUG: Successful connected to node 1.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 1: version
+DEBUG: Connected nodes: 2
+DEBUG: received command from node 8: version
+DEBUG: Connected to node 8: /Shibetoshi:1.14.99/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 8: verack
+DEBUG: received command from node 8: verack
+DEBUG: sending message to node 8: sendcmpct
+DEBUG: sending message to node 8: getblocks
+DEBUG: Event callback on node 6
+DEBUG: Successful connected to node 6.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 6: version
+DEBUG: Connected nodes: 3
+DEBUG: received command from node 8: sendheaders
+DEBUG: received command from node 8: sendcmpct
+DEBUG: received command from node 8: ping
+DEBUG: sending message to node 8: pong
+DEBUG: received command from node 8: addr
+DEBUG: received command from node 8: feefilter
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 22 items
+DEBUG: Requesting 22 blocks
+DEBUG: sending message to node 8: getdata
+DEBUG: Event callback on node 4
+DEBUG: Successful connected to node 4.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 4: version
+DEBUG: Connected nodes: 4
+DEBUG: received command from node 1: version
+DEBUG: Connected to node 1: /Shibetoshi:1.14.3/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 1: verack
+DEBUG: received command from node 1: verack
+DEBUG: sending message to node 1: sendcmpct
+DEBUG: received command from node 6: version
+DEBUG: Connected to node 6: /Shibetoshi:1.14.9(Do Only Good Everyday)/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 6: verack
+DEBUG: received command from node 6: verack
+DEBUG: sending message to node 6: sendcmpct
+DEBUG: Event callback on node 2
+DEBUG: Successful connected to node 2.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 2: version
+DEBUG: Connected nodes: 5
+DEBUG: Event callback on node 9
+DEBUG: Successful connected to node 9.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 9: version
+DEBUG: Connected nodes: 6
+DEBUG: Event callback on node 5
+DEBUG: Successful connected to node 5.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 5: version
+DEBUG: Connected nodes: 7
+DEBUG: Event callback on node 7
+DEBUG: Successful connected to node 7.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 7: version
+DEBUG: Connected nodes: 8
+DEBUG: Event callback on node 10
+DEBUG: Successful connected to node 10.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 10: version
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 6: sendheaders
+DEBUG: received command from node 6: sendcmpct
+DEBUG: received command from node 6: ping
+DEBUG: sending message to node 6: pong
+DEBUG: received command from node 6: addr
+DEBUG: received command from node 6: feefilter
+DEBUG: Event callback on node 3
+DEBUG: Successful connected to node 3.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 3: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 1: sendheaders
+DEBUG: received command from node 1: sendcmpct
+DEBUG: received command from node 1: ping
+DEBUG: sending message to node 1: pong
+DEBUG: received command from node 1: addr
+DEBUG: received command from node 1: feefilter
+DEBUG: received command from node 8: block
+d1f28904e910a916741b02ed450071639a640352cb847e3604bc2c1b3b20832a|6491751|2026-12-09 20:12:58|1364
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+f1a4f71ce7d300980d718a4920da3022db5993a54f1940e7757934b681fc7465|6491752|2026-12-09 20:13:11|1205
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+a9189e9c85ee9b32675dda01608896efb2d2cfc49df9dbf039aaaaf745c5cceb|6491753|2026-12-09 20:15:02|10025
+DEBUG: Start parsing 37 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: Event callback on node 4
+DEBUG: Error connecting to node 4.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 11...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 2: version
+DEBUG: Connected to node 2: /Shibetoshi:1.14.8/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 2: verack
+DEBUG: received command from node 2: verack
+DEBUG: sending message to node 2: sendcmpct
+DEBUG: received command from node 5: version
+DEBUG: Connected to node 5: /Shibetoshi:1.14.9/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 5: verack
+DEBUG: received command from node 5: verack
+DEBUG: sending message to node 5: sendcmpct
+DEBUG: received command from node 7: version
+DEBUG: Connected to node 7: /Shibetoshi:1.14.9/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 7: verack
+DEBUG: received command from node 7: verack
+DEBUG: sending message to node 7: sendcmpct
+DEBUG: received command from node 10: version
+DEBUG: Connected to node 10: /Shibetoshi:1.14.9/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 10: verack
+DEBUG: received command from node 10: verack
+DEBUG: sending message to node 10: sendcmpct
+DEBUG: received command from node 3: version
+DEBUG: Connected to node 3: /Shibetoshi:1.14.9/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 3: verack
+DEBUG: received command from node 3: verack
+DEBUG: sending message to node 3: sendcmpct
+DEBUG: received command from node 8: block
+bbeb004c432e03fc5bfd18edd7646416f7e7feda8a94198fd50634fc659fccf4|6491754|2026-12-09 20:15:50|33150
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+5ac8306eacb75bef313098b76ff48e641880a7104cc0463994cc2ae16d651947|6491755|2026-12-09 20:16:01|18095
+DEBUG: Start parsing 35 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+341949e7b2f0969e04f660a63390527a775c00d6963b9f4572306a66fe4af196|6491756|2026-12-09 20:16:34|4853
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: Event callback on node 11
+DEBUG: Successful connected to node 11.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 11: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 8: block
+697ea56d7ababfce1a6595f7bcaabb4b11f128070b93bd9800b0093cddfcad04|6491757|2026-12-09 20:22:23|128219
+DEBUG: Start parsing 306 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+eec12f44fba88ae130f5dded8fc7568ac05abfe54f9820f89b1de5f1d1aa2462|6491758|2026-12-09 20:23:47|5461
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+5a85198f93b29bab9c1f51e73613d7285e02699006ba7038e049a856077b4906|6491759|2026-12-09 20:26:33|44556
+DEBUG: Start parsing 54 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+c4e8a09d3ed046f827e3ec754e056d3ba9d6ba8bb500fbb23bd456f53de88f04|6491760|2026-12-09 20:28:17|10867
+DEBUG: Start parsing 32 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+73e0aef8d0389ee89faa7e03a1d4b6b737fedae2c615d37923ede8e9fe915e23|6491761|2026-12-09 20:28:39|899
+DEBUG: Start parsing 1 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+85bbf58b8e7170e498b2b90ffe5ab3df7e62e9f5a02188bd7544e0c476adf115|6491762|2026-12-09 20:28:43|1186
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+b836d53f6f285dd8f1fea9e17f50f33b397c659aaaf47767e1f8585b457a1b12|6491763|2026-12-09 20:29:32|9029
+DEBUG: Start parsing 26 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 11: version
+DEBUG: Connected to node 11: /Shibetoshi:1.14.9/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 11: verack
+DEBUG: received command from node 11: verack
+DEBUG: sending message to node 11: sendcmpct
+DEBUG: received command from node 2: sendheaders
+DEBUG: received command from node 2: sendcmpct
+DEBUG: received command from node 2: ping
+DEBUG: sending message to node 2: pong
+DEBUG: received command from node 2: addr
+DEBUG: received command from node 2: feefilter
+DEBUG: received command from node 8: block
+79e59d5e4b414792a629e486d1498b14104515b1d4d4fbdc7dd5edaf8ee3e3f9|6491764|2026-12-09 20:31:05|34344
+DEBUG: Start parsing 14 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: sendheaders
+DEBUG: received command from node 5: sendcmpct
+DEBUG: received command from node 5: ping
+DEBUG: sending message to node 5: pong
+DEBUG: received command from node 5: addr
+DEBUG: received command from node 5: feefilter
+DEBUG: received command from node 8: block
+7768c34f8853e4864e378aa26691fb64791e4caf33400a9f847c793ae20ab578|6491765|2026-12-09 20:31:56|23809
+DEBUG: Start parsing 50 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+3b92c07359304b660acc85c007ddcff8d0d4b723af27f6d8f92043d2cec77c0a|6491766|2026-12-09 20:32:10|1079
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+b89db710b67cdf342d7b1714512113d2689af4dd457fd292e603379adcb4126c|6491767|2026-12-09 20:32:54|2092
+DEBUG: Start parsing 5 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 7: sendheaders
+DEBUG: received command from node 7: sendcmpct
+DEBUG: received command from node 7: ping
+DEBUG: sending message to node 7: pong
+DEBUG: received command from node 7: addr
+DEBUG: received command from node 7: feefilter
+DEBUG: received command from node 10: sendheaders
+DEBUG: received command from node 10: sendcmpct
+DEBUG: received command from node 10: ping
+DEBUG: sending message to node 10: pong
+DEBUG: received command from node 10: addr
+DEBUG: received command from node 10: feefilter
+DEBUG: received command from node 3: sendheaders
+DEBUG: received command from node 3: sendcmpct
+DEBUG: received command from node 3: ping
+DEBUG: sending message to node 3: pong
+DEBUG: received command from node 3: addr
+DEBUG: received command from node 3: feefilter
+DEBUG: received command from node 8: block
+cc242a3b3eb619c4b180470eb25ee72c7e8c4631e5b3921db96a41f040a03e27|6491768|2026-12-09 20:33:01|66515
+DEBUG: Start parsing 230 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+cddd4ec92d8f1ac38ed3c82b852f1aa17c7ad8034d5c7012d9350663c7137b8c|6491769|2026-12-09 20:33:38|3363
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+5cf23593a962f2dedec54e9d075dbc1fc30603828d0abc83e41e087b3d92061e|6491770|2026-12-09 20:35:07|5136
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+88f9d992107f9c266ad529c2e3394be0fa97a129a2f7b5334c15a9305a51fdc5|6491771|2026-12-09 20:35:35|2342
+DEBUG: Start parsing 8 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: block
+1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925|6491772|2026-12-09 20:37:44|34415
+DEBUG: Start parsing 19 transactions...
+DEBUG: done (took 0 secs)
+Sync completed, at height 6491772
+Waiting for new blocks or relevant transactions...
+DEBUG: received command from node 11: sendheaders
+DEBUG: received command from node 11: sendcmpct
+DEBUG: received command from node 11: ping
+DEBUG: sending message to node 11: pong
+DEBUG: received command from node 11: addr
+DEBUG: received command from node 11: feefilter
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925
+chaintip height: 6491772
+DEBUG: sending message to node 1: ping
+DEBUG: sending message to node 3: ping
+DEBUG: sending message to node 10: ping
+DEBUG: sending message to node 7: ping
+DEBUG: sending message to node 8: ping
+DEBUG: sending message to node 6: ping
+DEBUG: sending message to node 2: ping
+DEBUG: sending message to node 5: ping
+DEBUG: sending message to node 9: ping
+DEBUG: received command from node 8: pong
+DEBUG: received command from node 1: pong
+DEBUG: received command from node 6: pong
+DEBUG: received command from node 2: pong
+DEBUG: received command from node 5: pong
+DEBUG: received command from node 7: pong
+DEBUG: received command from node 10: pong
+DEBUG: received command from node 3: pong
+DEBUG: sending message to node 11: ping
+DEBUG: received command from node 11: pong
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 2 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925
+chaintip height: 6491772
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 5: inv
+DEBUG: Event callback on node 3
+DEBUG: Disconnected from the remote peer 3.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 12...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 9
+DEBUG: Event callback on node 12
+DEBUG: Successful connected to node 12.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 12: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 12: version
+DEBUG: Connected to node 12: /Shibetoshi:1.14.9/ (6491772) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 12: verack
+DEBUG: received command from node 12: verack
+DEBUG: sending message to node 12: sendcmpct
+DEBUG: received command from node 12: sendheaders
+DEBUG: received command from node 12: sendcmpct
+DEBUG: received command from node 12: ping
+DEBUG: sending message to node 12: pong
+DEBUG: received command from node 12: addr
+DEBUG: received command from node 12: feefilter
+DEBUG: sending message to node 12: ping
+DEBUG: received command from node 12: pong
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925
+chaintip height: 6491772
+DEBUG: received command from node 9: version
+DEBUG: Connected to node 9: /Shibetoshi:1.14.9/ (5655849) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 9: verack
+DEBUG: received command from node 9: verack
+DEBUG: sending message to node 9: sendcmpct
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 11: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925
+chaintip height: 6491772
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925
+chaintip height: 6491772
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 12: addr
+DEBUG: received command from node 10: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925
+chaintip height: 6491772
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 9: sendheaders
+DEBUG: received command from node 9: sendcmpct
+DEBUG: received command from node 9: ping
+DEBUG: sending message to node 9: pong
+DEBUG: received command from node 9: feefilter
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925
+chaintip height: 6491772
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Requesting 1 blocks
+DEBUG: sending message to node 8: getdata
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 8: block
+3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154|6491773|2026-12-09 20:39:52|12472
+DEBUG: Start parsing 35 transactions...
+Found new relevant transaction: 344406505a656016fa6b07cfa4c8336384a2a9587b55ca8691dce303ba78a427 (height: 6491773)
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: addr
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 12: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154
+chaintip height: 6491773
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 11 items
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154
+chaintip height: 6491773
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 3 items
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154
+chaintip height: 6491773
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154
+chaintip height: 6491773
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 4 items
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 11: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154
+chaintip height: 6491773
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 10: addr
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 10: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154
+chaintip height: 6491773
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 8: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154
+chaintip height: 6491773
+DEBUG: received command from node 5: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 11: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 6: inv
+Disconnecting...
+DEBUG: Disconnect node 1
+DEBUG: Disconnect node 2
+DEBUG: Disconnect node 5
+DEBUG: Disconnect node 6
+DEBUG: Disconnect node 7
+DEBUG: Disconnect node 8
+DEBUG: Disconnect node 9
+DEBUG: Disconnect node 10
+DEBUG: Disconnect node 11
+DEBUG: Disconnect node 12
+done
+
+=== Original unabridged SPV output: pqc-mainnet-run-resume2 ===
+DEBUG: [oqs] falcon_512=enabled falcon_1024=disabled ml_dsa_44=enabled (liboqs)
+DEBUG: [raccoon_g] raccoon_g_44=enabled (in-tree)
+HTTP server initialized on port 51337
+DEBUG: HTTP server initialized
+address: DP1gab2Vu5PkYru6rQRH5Ntg3sMNoYpwCo
+Filtered block mode disabled (use -g/--filtered_blocks to enable)
+
+Connected 0 headers, now at height: 0
+done
+Discover peers...
+Connecting to the p2p network...
+Press CTRL+C or send SIGINT/SIGTERM to disconnect.
+DEBUG: Trying to connect to 1...
+DEBUG: Trying to connect to 2...
+DEBUG: Trying to connect to 3...
+DEBUG: Trying to connect to 4...
+DEBUG: Trying to connect to 5...
+DEBUG: Trying to connect to 6...
+DEBUG: Trying to connect to 7...
+DEBUG: Trying to connect to 8...
+DEBUG: Trying to connect to 9...
+DEBUG: Trying to connect to 10...
+DEBUG: Event callback on node 5
+DEBUG: Successful connected to node 5.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 5: version
+DEBUG: Connected nodes: 1
+DEBUG: Event callback on node 7
+DEBUG: Successful connected to node 7.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 7: version
+DEBUG: Connected nodes: 2
+DEBUG: received command from node 5: version
+DEBUG: Connected to node 5: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 5: verack
+DEBUG: received command from node 5: verack
+DEBUG: sending message to node 5: sendcmpct
+DEBUG: sending message to node 5: getblocks
+DEBUG: received command from node 5: sendheaders
+DEBUG: received command from node 5: sendcmpct
+DEBUG: received command from node 5: ping
+DEBUG: sending message to node 5: pong
+DEBUG: received command from node 5: addr
+DEBUG: received command from node 5: feefilter
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 36 items
+DEBUG: Requesting 36 blocks
+DEBUG: sending message to node 5: getdata
+DEBUG: received command from node 7: version
+DEBUG: Connected to node 7: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 7: verack
+DEBUG: received command from node 7: verack
+DEBUG: sending message to node 7: sendcmpct
+DEBUG: Event callback on node 2
+DEBUG: Successful connected to node 2.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 2: version
+DEBUG: Connected nodes: 3
+DEBUG: Event callback on node 3
+DEBUG: Successful connected to node 3.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 3: version
+DEBUG: Connected nodes: 4
+DEBUG: Event callback on node 6
+DEBUG: Successful connected to node 6.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 6: version
+DEBUG: Connected nodes: 5
+DEBUG: received command from node 7: sendheaders
+DEBUG: received command from node 7: sendcmpct
+DEBUG: received command from node 7: ping
+DEBUG: sending message to node 7: pong
+DEBUG: received command from node 7: addr
+DEBUG: received command from node 7: feefilter
+DEBUG: Event callback on node 8
+DEBUG: Successful connected to node 8.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 8: version
+DEBUG: Connected nodes: 6
+DEBUG: Event callback on node 1
+DEBUG: Successful connected to node 1.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 1: version
+DEBUG: Connected nodes: 7
+DEBUG: received command from node 5: block
+d1f28904e910a916741b02ed450071639a640352cb847e3604bc2c1b3b20832a|6491751|2026-12-09 20:12:58|1364
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+f1a4f71ce7d300980d718a4920da3022db5993a54f1940e7757934b681fc7465|6491752|2026-12-09 20:13:11|1205
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+a9189e9c85ee9b32675dda01608896efb2d2cfc49df9dbf039aaaaf745c5cceb|6491753|2026-12-09 20:15:02|10025
+DEBUG: Start parsing 37 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: Event callback on node 10
+DEBUG: Successful connected to node 10.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 10: version
+DEBUG: Connected nodes: 8
+DEBUG: Event callback on node 9
+DEBUG: Successful connected to node 9.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 9: version
+DEBUG: Connected nodes: 9
+DEBUG: Event callback on node 4
+DEBUG: Successful connected to node 4.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 4: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 5: block
+bbeb004c432e03fc5bfd18edd7646416f7e7feda8a94198fd50634fc659fccf4|6491754|2026-12-09 20:15:50|33150
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 2: version
+DEBUG: Connected to node 2: /Shibetoshi:1.14.5/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 2: verack
+DEBUG: received command from node 2: verack
+DEBUG: sending message to node 2: sendcmpct
+DEBUG: received command from node 3: version
+DEBUG: Connected to node 3: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 3: verack
+DEBUG: received command from node 3: verack
+DEBUG: sending message to node 3: sendcmpct
+DEBUG: received command from node 5: block
+5ac8306eacb75bef313098b76ff48e641880a7104cc0463994cc2ae16d651947|6491755|2026-12-09 20:16:01|18095
+DEBUG: Start parsing 35 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: version
+DEBUG: Connected to node 6: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 6: verack
+DEBUG: received command from node 6: verack
+DEBUG: sending message to node 6: sendcmpct
+DEBUG: received command from node 5: block
+341949e7b2f0969e04f660a63390527a775c00d6963b9f4572306a66fe4af196|6491756|2026-12-09 20:16:34|4853
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 8: version
+DEBUG: Connected to node 8: /Shibetoshi:1.14.8/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 8: verack
+DEBUG: received command from node 8: verack
+DEBUG: sending message to node 8: sendcmpct
+DEBUG: received command from node 2: sendheaders
+DEBUG: received command from node 2: sendcmpct
+DEBUG: received command from node 2: ping
+DEBUG: sending message to node 2: pong
+DEBUG: received command from node 2: addr
+DEBUG: received command from node 2: feefilter
+DEBUG: received command from node 3: sendheaders
+DEBUG: received command from node 3: sendcmpct
+DEBUG: received command from node 3: ping
+DEBUG: sending message to node 3: pong
+DEBUG: received command from node 3: addr
+DEBUG: received command from node 3: feefilter
+DEBUG: received command from node 4: version
+DEBUG: Connected to node 4: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 4: verack
+DEBUG: received command from node 4: verack
+DEBUG: sending message to node 4: sendcmpct
+DEBUG: received command from node 6: sendheaders
+DEBUG: received command from node 6: sendcmpct
+DEBUG: received command from node 6: ping
+DEBUG: sending message to node 6: pong
+DEBUG: received command from node 6: addr
+DEBUG: received command from node 6: feefilter
+DEBUG: received command from node 10: version
+DEBUG: Connected to node 10: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 10: verack
+DEBUG: received command from node 10: verack
+DEBUG: sending message to node 10: sendcmpct
+DEBUG: received command from node 1: version
+DEBUG: Connected to node 1: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 1: verack
+DEBUG: received command from node 1: verack
+DEBUG: sending message to node 1: sendcmpct
+DEBUG: received command from node 9: version
+DEBUG: Connected to node 9: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 9: verack
+DEBUG: received command from node 9: verack
+DEBUG: sending message to node 9: sendcmpct
+DEBUG: received command from node 8: sendheaders
+DEBUG: received command from node 8: sendcmpct
+DEBUG: received command from node 8: ping
+DEBUG: sending message to node 8: pong
+DEBUG: received command from node 8: addr
+DEBUG: received command from node 8: feefilter
+DEBUG: received command from node 5: block
+697ea56d7ababfce1a6595f7bcaabb4b11f128070b93bd9800b0093cddfcad04|6491757|2026-12-09 20:22:23|128219
+DEBUG: Start parsing 306 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+eec12f44fba88ae130f5dded8fc7568ac05abfe54f9820f89b1de5f1d1aa2462|6491758|2026-12-09 20:23:47|5461
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+5a85198f93b29bab9c1f51e73613d7285e02699006ba7038e049a856077b4906|6491759|2026-12-09 20:26:33|44556
+DEBUG: Start parsing 54 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+c4e8a09d3ed046f827e3ec754e056d3ba9d6ba8bb500fbb23bd456f53de88f04|6491760|2026-12-09 20:28:17|10867
+DEBUG: Start parsing 32 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+73e0aef8d0389ee89faa7e03a1d4b6b737fedae2c615d37923ede8e9fe915e23|6491761|2026-12-09 20:28:39|899
+DEBUG: Start parsing 1 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+85bbf58b8e7170e498b2b90ffe5ab3df7e62e9f5a02188bd7544e0c476adf115|6491762|2026-12-09 20:28:43|1186
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 1: sendheaders
+DEBUG: received command from node 1: sendcmpct
+DEBUG: received command from node 1: ping
+DEBUG: sending message to node 1: pong
+DEBUG: received command from node 1: addr
+DEBUG: received command from node 1: feefilter
+DEBUG: received command from node 5: block
+b836d53f6f285dd8f1fea9e17f50f33b397c659aaaf47767e1f8585b457a1b12|6491763|2026-12-09 20:29:32|9029
+DEBUG: Start parsing 26 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 4: sendheaders
+DEBUG: received command from node 4: sendcmpct
+DEBUG: received command from node 4: ping
+DEBUG: sending message to node 4: pong
+DEBUG: received command from node 4: addr
+DEBUG: received command from node 4: feefilter
+DEBUG: received command from node 5: block
+79e59d5e4b414792a629e486d1498b14104515b1d4d4fbdc7dd5edaf8ee3e3f9|6491764|2026-12-09 20:31:05|34344
+DEBUG: Start parsing 14 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 10: sendheaders
+DEBUG: received command from node 10: sendcmpct
+DEBUG: received command from node 10: ping
+DEBUG: sending message to node 10: pong
+DEBUG: received command from node 10: addr
+DEBUG: received command from node 10: feefilter
+DEBUG: received command from node 5: block
+7768c34f8853e4864e378aa26691fb64791e4caf33400a9f847c793ae20ab578|6491765|2026-12-09 20:31:56|23809
+DEBUG: Start parsing 50 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+3b92c07359304b660acc85c007ddcff8d0d4b723af27f6d8f92043d2cec77c0a|6491766|2026-12-09 20:32:10|1079
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+b89db710b67cdf342d7b1714512113d2689af4dd457fd292e603379adcb4126c|6491767|2026-12-09 20:32:54|2092
+DEBUG: Start parsing 5 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 9: sendheaders
+DEBUG: received command from node 9: sendcmpct
+DEBUG: received command from node 9: ping
+DEBUG: sending message to node 9: pong
+DEBUG: received command from node 9: addr
+DEBUG: received command from node 9: feefilter
+DEBUG: received command from node 5: block
+cc242a3b3eb619c4b180470eb25ee72c7e8c4631e5b3921db96a41f040a03e27|6491768|2026-12-09 20:33:01|66515
+DEBUG: Start parsing 230 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+cddd4ec92d8f1ac38ed3c82b852f1aa17c7ad8034d5c7012d9350663c7137b8c|6491769|2026-12-09 20:33:38|3363
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+5cf23593a962f2dedec54e9d075dbc1fc30603828d0abc83e41e087b3d92061e|6491770|2026-12-09 20:35:07|5136
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+88f9d992107f9c266ad529c2e3394be0fa97a129a2f7b5334c15a9305a51fdc5|6491771|2026-12-09 20:35:35|2342
+DEBUG: Start parsing 8 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925|6491772|2026-12-09 20:37:44|34415
+DEBUG: Start parsing 19 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154|6491773|2026-12-09 20:39:52|12472
+DEBUG: Start parsing 35 transactions...
+Found new relevant transaction: 344406505a656016fa6b07cfa4c8336384a2a9587b55ca8691dce303ba78a427 (height: 6491773)
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+b9a355c2bce5dd7334090b55eaf55067d931a3d20ec96509692a7d464af3025c|6491774|2026-12-09 20:41:03|35118
+DEBUG: Start parsing 19 transactions...
+Found new relevant transaction: 9b9eb8d259db6086bc625dbd59b328a0c599ba63ff4e7c460ebfd0eb5c6c84a3 (height: 6491774)
+DEBUG: [falcon-commit] Pending at height=6491774 txpos=13 commit=d40aeac498339264a8909cac07fde6f2cbfd8b7a78bbbf8c04cfd1a3cec91dcc source=op_return
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+8d2771f1e9fb015888daeae4b1481be78b1b4331b9194af22716d532cdfef284|6491775|2026-12-09 20:41:23|7526
+DEBUG: Start parsing 19 transactions...
+Found new relevant transaction: ce4b64cf60a1cfa549acc24512bb68393f6b9ced86053e43ac578ef4eb46bfd1 (height: 6491775)
+DEBUG: [falcon-v2] Reveal signature and carrier verification PASSED at height=6491775 txpos=15 txc=9b9eb8d259db6086bc625dbd59b328a0c599ba63ff4e7c460ebfd0eb5c6c84a3 txr=ce4b64cf60a1cfa549acc24512bb68393f6b9ced86053e43ac578ef4eb46bfd1 commit=d40aeac498339264a8909cac07fde6f2cbfd8b7a78bbbf8c04cfd1a3cec91dcc
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+3652d59cb3ee892c1805bad23cece99d61e3832c82386e28656472c6b0609ae5|6491776|2026-12-09 20:41:52|1673
+DEBUG: Start parsing 4 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+a458ef77775cdefa6c8ec4bee4f3a54bdb35302c423f15ce18dd9044302c241b|6491777|2026-12-09 20:42:10|21776
+DEBUG: Start parsing 21 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+c8fd0415bb7379b26b3f4799ceae444c57fc9698647fd93852cdb6e2d008b856|6491778|2026-12-09 20:42:22|2805
+DEBUG: Start parsing 9 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+0667a6b8b9d5fce8c24924df05cc6671d7dd4a1949109df9d5f1e72310c977ac|6491779|2026-12-09 20:42:48|1736
+DEBUG: Start parsing 5 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+fb7c0361112b1a41553e1ff0a3382dcb60a501aa01628aed44df153264dc763c|6491780|2026-12-09 20:42:57|1379
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+5cb76811b58decb7f02600b89512f6ff9dc728b3f62b6b5e17a597f1fa1bb0b1|6491781|2026-12-09 20:44:36|4526
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+afaf740ca786f934b63b6080a0256c8f07ccbdfe70512a80bab0e1cb063429ce|6491782|2026-12-09 20:44:49|1183
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+cd60a5ea09b50ae49e45e73c98436fef1bd7e55b987471e707aeaa25805a6f93|6491783|2026-12-09 20:45:01|960
+DEBUG: Start parsing 1 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+2c67e82a0e3c5672ff5a4a24bf7337bd24b83114563268bef27f641a643a672f|6491784|2026-12-09 20:45:42|30992
+DEBUG: Start parsing 4 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+0db12e3aacf99aad9dbbab9ec2ce5384b2b02fcc46dbdde36c6728be27dd4b2f|6491785|2026-12-09 20:46:47|4996
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: block
+713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7|6491786|2026-12-09 20:47:22|2417
+DEBUG: Start parsing 6 transactions...
+DEBUG: done (took 0 secs)
+Sync completed, at height 6491786
+Waiting for new blocks or relevant transactions...
+DEBUG: received command from node 10: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: sending message to node 1: ping
+DEBUG: sending message to node 3: ping
+DEBUG: sending message to node 10: ping
+DEBUG: sending message to node 9: ping
+DEBUG: sending message to node 8: ping
+DEBUG: sending message to node 7: ping
+DEBUG: sending message to node 6: ping
+DEBUG: sending message to node 5: ping
+DEBUG: sending message to node 4: ping
+DEBUG: sending message to node 2: ping
+DEBUG: received command from node 5: pong
+DEBUG: received command from node 7: pong
+DEBUG: received command from node 2: pong
+DEBUG: received command from node 3: pong
+DEBUG: received command from node 6: pong
+DEBUG: received command from node 1: pong
+DEBUG: received command from node 8: pong
+DEBUG: received command from node 10: pong
+DEBUG: received command from node 4: pong
+DEBUG: received command from node 9: pong
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 10: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: Event callback on node 10
+DEBUG: Disconnected from the remote peer 10.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 11...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 9
+DEBUG: Event callback on node 11
+DEBUG: Successful connected to node 11.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 11: version
+DEBUG: Connected nodes: 10
+DEBUG: Event callback on node 11
+DEBUG: Error connecting to node 11.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 12...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 7: inv
+DEBUG: Event callback on node 12
+DEBUG: Successful connected to node 12.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 12: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 12: version
+DEBUG: Connected to node 12: /Shibetoshi:1.14.9/ (6491786) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 12: verack
+DEBUG: received command from node 12: verack
+DEBUG: sending message to node 12: sendcmpct
+DEBUG: received command from node 12: sendheaders
+DEBUG: received command from node 12: sendcmpct
+DEBUG: received command from node 12: ping
+DEBUG: sending message to node 12: pong
+DEBUG: received command from node 12: addr
+DEBUG: received command from node 12: feefilter
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 6: inv
+DEBUG: sending message to node 12: ping
+DEBUG: received command from node 12: pong
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 3 items
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 3 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: addr
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 12: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 3 items
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7
+chaintip height: 6491786
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Requesting 1 blocks
+DEBUG: sending message to node 5: getdata
+DEBUG: received command from node 5: block
+06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658|6491787|2026-12-09 20:47:43|15494
+DEBUG: Start parsing 35 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 6: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 4 items
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 12: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 11 items
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: ping
+DEBUG: sending message to node 5: pong
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 7: ping
+DEBUG: sending message to node 7: pong
+DEBUG: received command from node 2: ping
+DEBUG: sending message to node 2: pong
+DEBUG: received command from node 3: ping
+DEBUG: sending message to node 3: pong
+DEBUG: received command from node 6: ping
+DEBUG: sending message to node 6: pong
+DEBUG: received command from node 8: ping
+DEBUG: sending message to node 8: pong
+DEBUG: received command from node 1: ping
+DEBUG: sending message to node 1: pong
+DEBUG: received command from node 4: ping
+DEBUG: sending message to node 4: pong
+DEBUG: received command from node 9: ping
+DEBUG: sending message to node 9: pong
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 6: inv
+DEBUG: sending message to node 9: ping
+DEBUG: sending message to node 3: ping
+DEBUG: sending message to node 8: ping
+DEBUG: sending message to node 1: ping
+DEBUG: sending message to node 5: ping
+DEBUG: sending message to node 4: ping
+DEBUG: sending message to node 2: ping
+DEBUG: sending message to node 7: ping
+DEBUG: sending message to node 6: ping
+DEBUG: received command from node 5: pong
+DEBUG: received command from node 7: pong
+DEBUG: received command from node 2: pong
+DEBUG: received command from node 3: pong
+DEBUG: received command from node 6: pong
+DEBUG: received command from node 8: pong
+DEBUG: received command from node 4: pong
+DEBUG: received command from node 1: pong
+DEBUG: received command from node 9: pong
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 4 items
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 12: ping
+DEBUG: sending message to node 12: pong
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 8: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 4: inv
+DEBUG: sending message to node 12: ping
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: pong
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 8: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 4 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 6: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 12: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 12: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 4 items
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 8: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 4 items
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: ping
+DEBUG: sending message to node 5: pong
+DEBUG: received command from node 7: ping
+DEBUG: sending message to node 7: pong
+DEBUG: received command from node 2: ping
+DEBUG: sending message to node 2: pong
+DEBUG: received command from node 8: ping
+DEBUG: sending message to node 8: pong
+DEBUG: received command from node 6: ping
+DEBUG: sending message to node 6: pong
+DEBUG: received command from node 3: ping
+DEBUG: sending message to node 3: pong
+DEBUG: received command from node 1: ping
+DEBUG: sending message to node 1: pong
+DEBUG: received command from node 9: ping
+DEBUG: sending message to node 9: pong
+DEBUG: received command from node 4: ping
+DEBUG: sending message to node 4: pong
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658
+chaintip height: 6491787
+DEBUG: sending message to node 6: ping
+DEBUG: sending message to node 7: ping
+DEBUG: sending message to node 4: ping
+DEBUG: sending message to node 8: ping
+DEBUG: sending message to node 5: ping
+DEBUG: sending message to node 1: ping
+DEBUG: sending message to node 3: ping
+DEBUG: sending message to node 9: ping
+DEBUG: sending message to node 2: ping
+DEBUG: received command from node 5: pong
+DEBUG: received command from node 7: pong
+DEBUG: received command from node 2: pong
+DEBUG: received command from node 3: pong
+DEBUG: received command from node 6: pong
+DEBUG: received command from node 8: pong
+DEBUG: received command from node 1: pong
+DEBUG: received command from node 4: pong
+DEBUG: received command from node 9: pong
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Requesting 1 blocks
+DEBUG: sending message to node 5: getdata
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: block
+b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a|6491788|2026-12-09 20:52:35|46074
+DEBUG: Start parsing 45 transactions...
+Found new relevant transaction: c885a52248c3dc30a634c026ae6be7d85df34f2fa2655ee001a4765cac348966 (height: 6491788)
+DEBUG: [dilithium-commit] Pending at height=6491788 txpos=32 commit=6cad5c7fd8fe684252b389196e32ee9bcf297fee4e0cdf6ef3a522de89504183 source=op_return
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: ping
+DEBUG: sending message to node 12: pong
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 7: inv
+DEBUG: sending message to node 12: ping
+DEBUG: received command from node 12: pong
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 1: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 3 items
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 8: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 4: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 12: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a
+chaintip height: 6491788
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Requesting 1 blocks
+DEBUG: sending message to node 5: getdata
+DEBUG: received command from node 5: block
+45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb|6491789|2026-12-09 20:53:37|21913
+DEBUG: Start parsing 55 transactions...
+Found new relevant transaction: 3a8aae4c79dc8569777b917a5866c3f7a0aa0d9e2fde01ae05a62ac9bf87367c (height: 6491789)
+DEBUG: [mldsa44-v2] Reveal signature and carrier verification PASSED at height=6491789 txpos=37 txc=c885a52248c3dc30a634c026ae6be7d85df34f2fa2655ee001a4765cac348966 txr=3a8aae4c79dc8569777b917a5866c3f7a0aa0d9e2fde01ae05a62ac9bf87367c commit=6cad5c7fd8fe684252b389196e32ee9bcf297fee4e0cdf6ef3a522de89504183
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: ping
+DEBUG: sending message to node 5: pong
+DEBUG: received command from node 7: ping
+DEBUG: sending message to node 7: pong
+DEBUG: received command from node 2: ping
+DEBUG: sending message to node 2: pong
+DEBUG: received command from node 6: ping
+DEBUG: sending message to node 6: pong
+DEBUG: received command from node 8: ping
+DEBUG: sending message to node 8: pong
+DEBUG: received command from node 3: ping
+DEBUG: sending message to node 3: pong
+DEBUG: received command from node 1: ping
+DEBUG: sending message to node 1: pong
+DEBUG: received command from node 9: ping
+DEBUG: sending message to node 9: pong
+DEBUG: received command from node 4: ping
+DEBUG: sending message to node 4: pong
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 3 items
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 8: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 1: inv
+DEBUG: sending message to node 6: ping
+DEBUG: sending message to node 5: ping
+DEBUG: sending message to node 7: ping
+DEBUG: sending message to node 3: ping
+DEBUG: sending message to node 1: ping
+DEBUG: sending message to node 9: ping
+DEBUG: sending message to node 8: ping
+DEBUG: sending message to node 2: ping
+DEBUG: sending message to node 4: ping
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: pong
+DEBUG: received command from node 7: pong
+DEBUG: received command from node 2: pong
+DEBUG: received command from node 3: pong
+DEBUG: received command from node 6: pong
+DEBUG: received command from node 8: pong
+DEBUG: received command from node 1: pong
+DEBUG: received command from node 4: pong
+DEBUG: received command from node 9: pong
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 5 items
+DEBUG: received command from node 3: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 12: ping
+DEBUG: sending message to node 12: pong
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 8: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 3 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 5: addr
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 9: inv
+DEBUG: sending message to node 12: ping
+DEBUG: received command from node 12: pong
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 6 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 4: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 12: addr
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 7: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 8 items
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 9: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 2 items
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 2: inv
+DEBUG: Statecheck: amount of connected nodes: 10
+chaintip hash: 45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb
+chaintip height: 6491789
+DEBUG: received command from node 6: inv
+DEBUG: received command from node 2: inv
+DEBUG: received command from node 7: inv
+DEBUG: received command from node 5: inv
+DEBUG: Get inv request with 1 items
+DEBUG: Requesting 1 blocks
+DEBUG: sending message to node 5: getdata
+DEBUG: received command from node 12: inv
+DEBUG: received command from node 8: inv
+DEBUG: received command from node 4: inv
+DEBUG: received command from node 9: inv
+DEBUG: received command from node 1: inv
+DEBUG: received command from node 3: inv
+DEBUG: received command from node 5: block
+92bf8aacbf63a53080950246a8f35b3cfa23ba3ed5a667df1fb48456930c9467|6491790|2026-12-09 20:56:03|86170
+DEBUG: Start parsing 28 transactions...
+Found new relevant transaction: c651e74aa858bb6f3ad7eea57ef3c11f20105c81af0f56845f21d2968c40d420 (height: 6491790)
+DEBUG: [raccoong-commit] Pending at height=6491790 txpos=20 commit=e0ba9f12decf679ba9884b12814e60a109f68e0e87c1f54d2dbc24b4835248c0 source=op_return
+Found new relevant transaction: 2faedcfed343d166a9f1b1a935c102be19ec5b0cba395c305188d12bb9be57e4 (height: 6491790)
+DEBUG: [raccoong-v2] Reveal signature and carrier verification PASSED at height=6491790 txpos=21 txc=c651e74aa858bb6f3ad7eea57ef3c11f20105c81af0f56845f21d2968c40d420 txr=2faedcfed343d166a9f1b1a935c102be19ec5b0cba395c305188d12bb9be57e4 commit=e0ba9f12decf679ba9884b12814e60a109f68e0e87c1f54d2dbc24b4835248c0
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: inv
+Disconnecting...
+DEBUG: Disconnect node 1
+DEBUG: Disconnect node 2
+DEBUG: Disconnect node 3
+DEBUG: Disconnect node 4
+DEBUG: Disconnect node 5
+DEBUG: Disconnect node 6
+DEBUG: Disconnect node 7
+DEBUG: Disconnect node 8
+DEBUG: Disconnect node 9
+DEBUG: Disconnect node 12
+done
+
+=== Original unabridged SPV output: pqc-mainnet-replay2 ===
+DEBUG: [oqs] falcon_512=enabled falcon_1024=disabled ml_dsa_44=enabled (liboqs)
+DEBUG: [raccoon_g] raccoon_g_44=enabled (in-tree)
+HTTP server initialized on port 54045
+DEBUG: HTTP server initialized
+address: DP1gab2Vu5PkYru6rQRH5Ntg3sMNoYpwCo
+Filtered block mode disabled (use -g/--filtered_blocks to enable)
+
+Connected 0 headers, now at height: 0
+done
+Discover peers...
+Connecting to the p2p network...
+Press CTRL+C or send SIGINT/SIGTERM to disconnect.
+DEBUG: Trying to connect to 1...
+DEBUG: Trying to connect to 2...
+DEBUG: Trying to connect to 3...
+DEBUG: Trying to connect to 4...
+DEBUG: Trying to connect to 5...
+DEBUG: Trying to connect to 6...
+DEBUG: Trying to connect to 7...
+DEBUG: Trying to connect to 8...
+DEBUG: Trying to connect to 9...
+DEBUG: Trying to connect to 10...
+DEBUG: Event callback on node 6
+DEBUG: Successful connected to node 6.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 6: version
+DEBUG: Connected nodes: 1
+DEBUG: received command from node 6: version
+DEBUG: Connected to node 6: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 6: verack
+DEBUG: received command from node 6: verack
+DEBUG: sending message to node 6: sendcmpct
+DEBUG: sending message to node 6: getblocks
+DEBUG: Event callback on node 8
+DEBUG: Successful connected to node 8.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 8: version
+DEBUG: Connected nodes: 2
+DEBUG: Event callback on node 2
+DEBUG: Successful connected to node 2.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 2: version
+DEBUG: Connected nodes: 3
+DEBUG: received command from node 6: sendheaders
+DEBUG: received command from node 6: sendcmpct
+DEBUG: received command from node 6: ping
+DEBUG: sending message to node 6: pong
+DEBUG: received command from node 6: addr
+DEBUG: received command from node 6: feefilter
+DEBUG: received command from node 6: inv
+DEBUG: Get inv request with 45 items
+DEBUG: Requesting 45 blocks
+DEBUG: sending message to node 6: getdata
+DEBUG: Event callback on node 10
+DEBUG: Successful connected to node 10.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 10: version
+DEBUG: Connected nodes: 4
+DEBUG: Event callback on node 1
+DEBUG: Successful connected to node 1.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 1: version
+DEBUG: Connected nodes: 5
+DEBUG: Event callback on node 7
+DEBUG: Successful connected to node 7.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 7: version
+DEBUG: Connected nodes: 6
+DEBUG: Event callback on node 5
+DEBUG: Successful connected to node 5.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 5: version
+DEBUG: Connected nodes: 7
+DEBUG: Event callback on node 9
+DEBUG: Successful connected to node 9.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 9: version
+DEBUG: Connected nodes: 8
+DEBUG: Event callback on node 4
+DEBUG: Successful connected to node 4.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 4: version
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 8: version
+DEBUG: Connected to node 8: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 8: verack
+DEBUG: received command from node 8: verack
+DEBUG: sending message to node 8: sendcmpct
+DEBUG: Event callback on node 2
+DEBUG: Error connecting to node 2.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 11...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 8
+DEBUG: Event callback on node 3
+DEBUG: Successful connected to node 3.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 3: version
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 6: block
+d1f28904e910a916741b02ed450071639a640352cb847e3604bc2c1b3b20832a|6491751|2026-12-09 20:12:58|1364
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+f1a4f71ce7d300980d718a4920da3022db5993a54f1940e7757934b681fc7465|6491752|2026-12-09 20:13:11|1205
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 10: version
+DEBUG: Connected to node 10: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 10: verack
+DEBUG: received command from node 10: verack
+DEBUG: sending message to node 10: sendcmpct
+DEBUG: received command from node 1: version
+DEBUG: Connected to node 1: /Shibetoshi:1.14.8/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 1: verack
+DEBUG: received command from node 1: verack
+DEBUG: sending message to node 1: sendcmpct
+DEBUG: received command from node 8: sendheaders
+DEBUG: received command from node 8: sendcmpct
+DEBUG: received command from node 8: ping
+DEBUG: sending message to node 8: pong
+DEBUG: received command from node 8: addr
+DEBUG: received command from node 8: feefilter
+DEBUG: received command from node 5: version
+DEBUG: Connected to node 5: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 5: verack
+DEBUG: received command from node 5: verack
+DEBUG: sending message to node 5: sendcmpct
+DEBUG: received command from node 7: version
+DEBUG: Connected to node 7: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 7: verack
+DEBUG: received command from node 7: verack
+DEBUG: sending message to node 7: sendcmpct
+DEBUG: received command from node 6: block
+a9189e9c85ee9b32675dda01608896efb2d2cfc49df9dbf039aaaaf745c5cceb|6491753|2026-12-09 20:15:02|10025
+DEBUG: Start parsing 37 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+bbeb004c432e03fc5bfd18edd7646416f7e7feda8a94198fd50634fc659fccf4|6491754|2026-12-09 20:15:50|33150
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 4: version
+DEBUG: Connected to node 4: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 4: verack
+DEBUG: received command from node 4: verack
+DEBUG: sending message to node 4: sendcmpct
+DEBUG: received command from node 6: block
+5ac8306eacb75bef313098b76ff48e641880a7104cc0463994cc2ae16d651947|6491755|2026-12-09 20:16:01|18095
+DEBUG: Start parsing 35 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+341949e7b2f0969e04f660a63390527a775c00d6963b9f4572306a66fe4af196|6491756|2026-12-09 20:16:34|4853
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 10: sendheaders
+DEBUG: received command from node 10: sendcmpct
+DEBUG: received command from node 10: ping
+DEBUG: sending message to node 10: pong
+DEBUG: received command from node 10: addr
+DEBUG: received command from node 10: feefilter
+DEBUG: Event callback on node 11
+DEBUG: Successful connected to node 11.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 11: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 1: sendheaders
+DEBUG: received command from node 1: sendcmpct
+DEBUG: received command from node 1: ping
+DEBUG: sending message to node 1: pong
+DEBUG: received command from node 1: addr
+DEBUG: received command from node 1: feefilter
+DEBUG: received command from node 6: block
+697ea56d7ababfce1a6595f7bcaabb4b11f128070b93bd9800b0093cddfcad04|6491757|2026-12-09 20:22:23|128219
+DEBUG: Start parsing 306 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 5: sendheaders
+DEBUG: received command from node 5: sendcmpct
+DEBUG: received command from node 5: ping
+DEBUG: sending message to node 5: pong
+DEBUG: received command from node 5: addr
+DEBUG: received command from node 5: feefilter
+DEBUG: received command from node 6: block
+eec12f44fba88ae130f5dded8fc7568ac05abfe54f9820f89b1de5f1d1aa2462|6491758|2026-12-09 20:23:47|5461
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+5a85198f93b29bab9c1f51e73613d7285e02699006ba7038e049a856077b4906|6491759|2026-12-09 20:26:33|44556
+DEBUG: Start parsing 54 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+c4e8a09d3ed046f827e3ec754e056d3ba9d6ba8bb500fbb23bd456f53de88f04|6491760|2026-12-09 20:28:17|10867
+DEBUG: Start parsing 32 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+73e0aef8d0389ee89faa7e03a1d4b6b737fedae2c615d37923ede8e9fe915e23|6491761|2026-12-09 20:28:39|899
+DEBUG: Start parsing 1 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+85bbf58b8e7170e498b2b90ffe5ab3df7e62e9f5a02188bd7544e0c476adf115|6491762|2026-12-09 20:28:43|1186
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 7: sendheaders
+DEBUG: received command from node 7: sendcmpct
+DEBUG: received command from node 7: ping
+DEBUG: sending message to node 7: pong
+DEBUG: received command from node 7: addr
+DEBUG: received command from node 7: feefilter
+DEBUG: received command from node 6: block
+b836d53f6f285dd8f1fea9e17f50f33b397c659aaaf47767e1f8585b457a1b12|6491763|2026-12-09 20:29:32|9029
+DEBUG: Start parsing 26 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+79e59d5e4b414792a629e486d1498b14104515b1d4d4fbdc7dd5edaf8ee3e3f9|6491764|2026-12-09 20:31:05|34344
+DEBUG: Start parsing 14 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 4: sendheaders
+DEBUG: received command from node 4: sendcmpct
+DEBUG: received command from node 4: ping
+DEBUG: sending message to node 4: pong
+DEBUG: received command from node 4: addr
+DEBUG: received command from node 4: feefilter
+DEBUG: received command from node 6: block
+7768c34f8853e4864e378aa26691fb64791e4caf33400a9f847c793ae20ab578|6491765|2026-12-09 20:31:56|23809
+DEBUG: Start parsing 50 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+3b92c07359304b660acc85c007ddcff8d0d4b723af27f6d8f92043d2cec77c0a|6491766|2026-12-09 20:32:10|1079
+DEBUG: Start parsing 3 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+b89db710b67cdf342d7b1714512113d2689af4dd457fd292e603379adcb4126c|6491767|2026-12-09 20:32:54|2092
+DEBUG: Start parsing 5 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 3: version
+DEBUG: Connected to node 3: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 3: verack
+DEBUG: received command from node 3: verack
+DEBUG: sending message to node 3: sendcmpct
+DEBUG: received command from node 6: block
+cc242a3b3eb619c4b180470eb25ee72c7e8c4631e5b3921db96a41f040a03e27|6491768|2026-12-09 20:33:01|66515
+DEBUG: Start parsing 230 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+cddd4ec92d8f1ac38ed3c82b852f1aa17c7ad8034d5c7012d9350663c7137b8c|6491769|2026-12-09 20:33:38|3363
+DEBUG: Start parsing 13 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+5cf23593a962f2dedec54e9d075dbc1fc30603828d0abc83e41e087b3d92061e|6491770|2026-12-09 20:35:07|5136
+DEBUG: Start parsing 18 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+88f9d992107f9c266ad529c2e3394be0fa97a129a2f7b5334c15a9305a51fdc5|6491771|2026-12-09 20:35:35|2342
+DEBUG: Start parsing 8 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+1ab9f1fa400ea76d4e962d82657d817208d8e206d19bb8d9c53b7cd42183c925|6491772|2026-12-09 20:37:44|34415
+DEBUG: Start parsing 19 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+3730225ccb82f7ba19263dfa0698764b1fe7201e43ff5a32b81a975927abe154|6491773|2026-12-09 20:39:52|12472
+DEBUG: Start parsing 35 transactions...
+Found new relevant transaction: 344406505a656016fa6b07cfa4c8336384a2a9587b55ca8691dce303ba78a427 (height: 6491773)
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+b9a355c2bce5dd7334090b55eaf55067d931a3d20ec96509692a7d464af3025c|6491774|2026-12-09 20:41:03|35118
+DEBUG: Start parsing 19 transactions...
+Found new relevant transaction: 9b9eb8d259db6086bc625dbd59b328a0c599ba63ff4e7c460ebfd0eb5c6c84a3 (height: 6491774)
+DEBUG: [falcon-commit] Pending at height=6491774 txpos=13 commit=d40aeac498339264a8909cac07fde6f2cbfd8b7a78bbbf8c04cfd1a3cec91dcc source=op_return
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+8d2771f1e9fb015888daeae4b1481be78b1b4331b9194af22716d532cdfef284|6491775|2026-12-09 20:41:23|7526
+DEBUG: Start parsing 19 transactions...
+Found new relevant transaction: ce4b64cf60a1cfa549acc24512bb68393f6b9ced86053e43ac578ef4eb46bfd1 (height: 6491775)
+DEBUG: [falcon-v2] Reveal signature and carrier verification PASSED at height=6491775 txpos=15 txc=9b9eb8d259db6086bc625dbd59b328a0c599ba63ff4e7c460ebfd0eb5c6c84a3 txr=ce4b64cf60a1cfa549acc24512bb68393f6b9ced86053e43ac578ef4eb46bfd1 commit=d40aeac498339264a8909cac07fde6f2cbfd8b7a78bbbf8c04cfd1a3cec91dcc
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+3652d59cb3ee892c1805bad23cece99d61e3832c82386e28656472c6b0609ae5|6491776|2026-12-09 20:41:52|1673
+DEBUG: Start parsing 4 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+a458ef77775cdefa6c8ec4bee4f3a54bdb35302c423f15ce18dd9044302c241b|6491777|2026-12-09 20:42:10|21776
+DEBUG: Start parsing 21 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+c8fd0415bb7379b26b3f4799ceae444c57fc9698647fd93852cdb6e2d008b856|6491778|2026-12-09 20:42:22|2805
+DEBUG: Start parsing 9 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+0667a6b8b9d5fce8c24924df05cc6671d7dd4a1949109df9d5f1e72310c977ac|6491779|2026-12-09 20:42:48|1736
+DEBUG: Start parsing 5 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+fb7c0361112b1a41553e1ff0a3382dcb60a501aa01628aed44df153264dc763c|6491780|2026-12-09 20:42:57|1379
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+5cb76811b58decb7f02600b89512f6ff9dc728b3f62b6b5e17a597f1fa1bb0b1|6491781|2026-12-09 20:44:36|4526
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+afaf740ca786f934b63b6080a0256c8f07ccbdfe70512a80bab0e1cb063429ce|6491782|2026-12-09 20:44:49|1183
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+cd60a5ea09b50ae49e45e73c98436fef1bd7e55b987471e707aeaa25805a6f93|6491783|2026-12-09 20:45:01|960
+DEBUG: Start parsing 1 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+2c67e82a0e3c5672ff5a4a24bf7337bd24b83114563268bef27f641a643a672f|6491784|2026-12-09 20:45:42|30992
+DEBUG: Start parsing 4 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+0db12e3aacf99aad9dbbab9ec2ce5384b2b02fcc46dbdde36c6728be27dd4b2f|6491785|2026-12-09 20:46:47|4996
+DEBUG: Start parsing 11 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+713b1c852937ed364220a3be08db90bbef380efcf7486b4fe6bdaa05622295e7|6491786|2026-12-09 20:47:22|2417
+DEBUG: Start parsing 6 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+06ff0364d0d3a9004f1425906ae9d4a834fe0d7206d0dfaeb84691dd01f13658|6491787|2026-12-09 20:47:43|15494
+DEBUG: Start parsing 35 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+b17a1f469de9debb88651b111ce13a5dbf5640e3657ed64c9096731946cdc49a|6491788|2026-12-09 20:52:35|46074
+DEBUG: Start parsing 45 transactions...
+Found new relevant transaction: c885a52248c3dc30a634c026ae6be7d85df34f2fa2655ee001a4765cac348966 (height: 6491788)
+DEBUG: [dilithium-commit] Pending at height=6491788 txpos=32 commit=6cad5c7fd8fe684252b389196e32ee9bcf297fee4e0cdf6ef3a522de89504183 source=op_return
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 6: block
+45d970679fd1318c2d6266ff685eedeae75eb5ca9d55d89465234c03b803a2cb|6491789|2026-12-09 20:53:37|21913
+DEBUG: Start parsing 55 transactions...
+Found new relevant transaction: 3a8aae4c79dc8569777b917a5866c3f7a0aa0d9e2fde01ae05a62ac9bf87367c (height: 6491789)
+DEBUG: [mldsa44-v2] Reveal signature and carrier verification PASSED at height=6491789 txpos=37 txc=c885a52248c3dc30a634c026ae6be7d85df34f2fa2655ee001a4765cac348966 txr=3a8aae4c79dc8569777b917a5866c3f7a0aa0d9e2fde01ae05a62ac9bf87367c commit=6cad5c7fd8fe684252b389196e32ee9bcf297fee4e0cdf6ef3a522de89504183
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 11: version
+DEBUG: Connected to node 11: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 11: verack
+DEBUG: received command from node 11: verack
+DEBUG: sending message to node 11: sendcmpct
+DEBUG: Event callback on node 6
+DEBUG: Disconnected from the remote peer 6.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 12...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 9
+DEBUG: received command from node 3: sendheaders
+DEBUG: received command from node 3: sendcmpct
+DEBUG: received command from node 3: ping
+DEBUG: sending message to node 3: pong
+DEBUG: received command from node 3: addr
+DEBUG: received command from node 3: feefilter
+DEBUG: Event callback on node 12
+DEBUG: Successful connected to node 12.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 12: version
+DEBUG: Connected nodes: 10
+DEBUG: received command from node 11: sendheaders
+DEBUG: received command from node 11: sendcmpct
+DEBUG: received command from node 11: ping
+DEBUG: sending message to node 11: pong
+DEBUG: received command from node 11: addr
+DEBUG: received command from node 11: feefilter
+DEBUG: received command from node 12: version
+DEBUG: Connected to node 12: /Shibetoshi:1.14.9/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 12: verack
+DEBUG: received command from node 12: verack
+DEBUG: sending message to node 12: sendcmpct
+DEBUG: sending message to node 1: getblocks
+DEBUG: received command from node 12: sendheaders
+DEBUG: received command from node 12: sendcmpct
+DEBUG: received command from node 12: ping
+DEBUG: sending message to node 12: pong
+DEBUG: received command from node 12: addr
+DEBUG: received command from node 12: feefilter
+DEBUG: received command from node 1: inv
+DEBUG: Get inv request with 6 items
+DEBUG: Requesting 6 blocks
+DEBUG: sending message to node 1: getdata
+DEBUG: received command from node 1: block
+92bf8aacbf63a53080950246a8f35b3cfa23ba3ed5a667df1fb48456930c9467|6491790|2026-12-09 20:56:03|86170
+DEBUG: Start parsing 28 transactions...
+Found new relevant transaction: c651e74aa858bb6f3ad7eea57ef3c11f20105c81af0f56845f21d2968c40d420 (height: 6491790)
+DEBUG: [raccoong-commit] Pending at height=6491790 txpos=20 commit=e0ba9f12decf679ba9884b12814e60a109f68e0e87c1f54d2dbc24b4835248c0 source=op_return
+Found new relevant transaction: 2faedcfed343d166a9f1b1a935c102be19ec5b0cba395c305188d12bb9be57e4 (height: 6491790)
+DEBUG: [raccoong-v2] Reveal signature and carrier verification PASSED at height=6491790 txpos=21 txc=c651e74aa858bb6f3ad7eea57ef3c11f20105c81af0f56845f21d2968c40d420 txr=2faedcfed343d166a9f1b1a935c102be19ec5b0cba395c305188d12bb9be57e4 commit=e0ba9f12decf679ba9884b12814e60a109f68e0e87c1f54d2dbc24b4835248c0
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 1: block
+bb5c55979f1989d1dd2812692315698469aedc2c171268e9e1d5dcd1a2939f5f|6491791|2026-12-09 20:56:44|2285
+DEBUG: Start parsing 6 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 1: block
+79408b2337cf7ce5279832272c4339d2cd952ff7fdaaaa76d2b611f5d951a099|6491792|2026-12-09 20:57:03|4180
+DEBUG: Start parsing 14 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 1: block
+abd886047946cd9b8abd7fe86506321e4e6b7da540a9dd29dbb0756766936846|6491793|2026-12-09 21:01:36|43221
+DEBUG: Start parsing 44 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 1: block
+106febd83c5742139f6b23a6f82315b2e74efe9b335a46f61f5cf61cc9be6d39|6491794|2026-12-09 21:01:52|1076
+DEBUG: Start parsing 2 transactions...
+DEBUG: done (took 0 secs)
+DEBUG: received command from node 1: block
+3fd2e209333a7d6995cba6453c158d915ca3e775c614c1a19fa967e356cf73d7|6491795|2026-12-09 21:02:19|2379
+DEBUG: Start parsing 6 transactions...
+DEBUG: done (took 0 secs)
+Sync completed, at height 6491795
+Waiting for new blocks or relevant transactions...
+DEBUG: received command from node 1: inv
+DEBUG: Get inv request with 1 items
+DEBUG: received command from node 9: version
+DEBUG: Connected to node 9: /Shibetoshi:1.14.5/ (6491795) services=0x0000000000000005 [NETWORK BLOOM]
+DEBUG: sending message to node 9: verack
+DEBUG: received command from node 9: verack
+DEBUG: sending message to node 9: sendcmpct
+DEBUG: received command from node 9: sendheaders
+DEBUG: received command from node 9: sendcmpct
+DEBUG: received command from node 9: ping
+DEBUG: sending message to node 9: pong
+DEBUG: received command from node 9: addr
+DEBUG: received command from node 9: feefilter
+DEBUG: Event callback on node 9
+DEBUG: Disconnected from the remote peer 9.
+DEBUG: check if more nodes are required (connected to already: 9): true
+DEBUG: Trying to connect to 13...
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: Connected nodes: 9
+DEBUG: Event callback on node 13
+DEBUG: Successful connected to node 13.
+DEBUG: check if more nodes are required (connected to already: 10): false
+DEBUG: sending message to node 13: version
+DEBUG: Connected nodes: 10
+Disconnecting...
+DEBUG: Disconnect node 1
+DEBUG: Disconnect node 3
+DEBUG: Disconnect node 4
+DEBUG: Disconnect node 5
+DEBUG: Disconnect node 7
+DEBUG: Disconnect node 8
+DEBUG: Disconnect node 10
+DEBUG: Disconnect node 11
+DEBUG: Disconnect node 12
+DEBUG: Disconnect node 13
+done
