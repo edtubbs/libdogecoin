@@ -110,12 +110,39 @@ class RoundtripTest(unittest.TestCase):
                 with mock.patch.dict(os.environ, variables, clear=True), \
                      mock.patch.object(sys, "argv", argv), \
                      mock.patch("pqc_v2_mainnet.run", return_value=public), \
+                     mock.patch("hashlib.new", side_effect=ValueError("unsupported hash type ripemd160")), \
                      mock.patch("pqc_v2_mainnet.urllib.request.urlopen",
                                 side_effect=urllib.error.URLError("offline")):
                     with self.assertRaisesRegex(urllib.error.URLError, "offline"):
                         main()
             finally:
                 set_transcript(None)
+
+    def test_sender_funding_mismatches_are_rejected(self):
+        variables = {
+            "FUNDED_WIF": "test-key", "FUNDED_ADDR": "DCm7oSg95sxwn3sWxYUDHgKKbB2mDmuR3B",
+            "START_TXID": "11" * 32, "START_VOUT": "0", "START_VALUE_KOINU": "1499056000",
+            "START_SCRIPT_PUBKEY": "76a9145398e88e10eef2f3a03c4deb24695b6679f8ac2688ac",
+            "AUTO_BROADCAST": "1",
+        }
+        public = ("public key hex: 039803a4972e7e158b90d8b5b1aab58cc633074c14af3586ccb49f9133cdc585aa\n"
+                  "p2pkh address: DCm7oSg95sxwn3sWxYUDHgKKbB2mDmuR3B\n")
+        for name, value in (("START_SCRIPT_PUBKEY", "76a914" + "00" * 20 + "88ac"),
+                            ("START_SCRIPT_PUBKEY", "76a914" + "00" * 20 + "88ad"),
+                            ("FUNDED_ADDR", "DCm7oSg95sxwn3sWxYUDHgKKbB2mDmuR3C")):
+            with self.subTest(name=name, value=value), tempfile.TemporaryDirectory() as directory:
+                env = dict(variables, **{name: value})
+                argv = ["mainnet", "--output-dir", str(Path(directory) / "run")]
+                try:
+                    with mock.patch.dict(os.environ, env, clear=True), \
+                         mock.patch.object(sys, "argv", argv), \
+                         mock.patch("pqc_v2_mainnet.run", return_value=public), \
+                         mock.patch("pqc_v2_mainnet.urllib.request.urlopen") as network:
+                        with self.assertRaisesRegex(ValueError, "sender WIF, address and P2PKH script do not match"):
+                            main()
+                        network.assert_not_called()
+                finally:
+                    set_transcript(None)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,20 @@ import urllib.request
 from pqc_v2_roundtrip import build, field, outputs, run, set_transcript, tx, txid
 
 
+def p2pkh_address_from_script(script):
+    if not re.fullmatch(r"76a914[0-9a-f]{40}88ac", script, re.IGNORECASE):
+        raise ValueError("sender WIF, address and P2PKH script do not match")
+    payload = b"\x1e" + bytes.fromhex(script[6:46])
+    checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    number = int.from_bytes(payload + checksum, "big")
+    alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    address = ""
+    while number:
+        number, remainder = divmod(number, 58)
+        address = alphabet[remainder] + address
+    return address
+
+
 def save(path, data):
     fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     with os.fdopen(fd, "w") as file:
@@ -150,9 +164,8 @@ def main_with_wif_directory(wif_directory):
     pubout = run(args.such, "generate_public_key", "--wif-file", args.wif_file)
     pubkey = bytes.fromhex(field(pubout, "public key hex"))
     address_match = re.search(r"^p2pkh address: (\S+)$", pubout, re.MULTILINE)
-    keyhash = hashlib.new("ripemd160", hashlib.sha256(pubkey).digest()).hexdigest()
     if (len(pubkey) != 33 or not address_match or address_match.group(1) != args.address
-            or args.script.lower() != "76a914" + keyhash + "88ac"):
+            or p2pkh_address_from_script(args.script) != args.address):
         raise ValueError("sender WIF, address and P2PKH script do not match")
     if args.prepared_tx:
         prepared = bytes.fromhex(Path(args.prepared_tx).read_text().strip())
