@@ -915,8 +915,6 @@ dogecoin_bool dogecoin_tx_add_pqc_carrier_outputs(
     return true;
 }
 
-#if defined(USE_LIBOQS) || defined(USE_RACCOON_G)
-
 dogecoin_bool dogecoin_pqc_carrier_v2_verify(
     const dogecoin_tx* txc, const dogecoin_tx* txr,
     const cstring* input0_prevout_script,
@@ -1063,23 +1061,15 @@ dogecoin_bool dogecoin_pqc_carrier_v2_verify(
     if (ok) {
         const uint8_t* pq_sig = payload + first->pk_len;
         size_t pq_sig_len = first->full_len - first->pk_len;
-        ok = false;
-#ifdef USE_LIBOQS
-        if (!memcmp(tag, "FLC1FULL", 8))
-            ok = dogecoin_falcon512_verify(payload, first->pk_len, hash, 32, pq_sig, pq_sig_len);
-        else if (!memcmp(tag, "DIL2FULL", 8))
-            ok = dogecoin_mldsa44_phase1_verify(payload, first->pk_len, hash, 32, pq_sig, pq_sig_len);
-#endif
-#ifdef USE_RACCOON_G
-        if (!memcmp(tag, "RCG4FULL", 8))
-            ok = dogecoin_raccoong44_verify(payload, first->pk_len, hash, 32, pq_sig, pq_sig_len);
-#endif
+        ok = v2_pq_verify(tag, payload, first->pk_len, hash, 32, pq_sig, pq_sig_len);
     }
     if (ok && out_sighash) memcpy(out_sighash, hash, 32);
     if (base) dogecoin_tx_free(base);
     dogecoin_free(payload);
     return ok;
 }
+
+#if defined(USE_LIBOQS) || defined(USE_RACCOON_G)
 
 /**
  * @brief Extract PQC pubkey+sig from carrier-format scriptSigs in a transaction.

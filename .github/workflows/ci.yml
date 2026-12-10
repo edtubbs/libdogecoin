@@ -427,6 +427,7 @@ jobs:
         run: |
             if [ "${{ matrix.name }}" = "x86_64-linux-pqc-raccoon-g" ]; then
               export LD_LIBRARY_PATH="$(pwd)/depends/${{ matrix.host }}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+              export DOGECOIN_SUCH_PATH="$(pwd)/such"
             fi
             case "${{ matrix.name }}" in
               "armhf-linux")
