@@ -37,8 +37,6 @@ class RoundtripTest(unittest.TestCase):
                     self.assertEqual(len(outputs(bytes.fromhex(result["txc"]))), count + 3)
                     self.assertEqual(outputs(bytes.fromhex(result["txr"]))[0][0], result["txr_value"])
             args.algorithm = "falcon"
-            args.wif = wif.read_text().strip()
-            args.wif_file = None
             args.reveal_fee = 30000000
             self.assertEqual(build(args)["reveal_fee"], 30000000)
 
@@ -63,6 +61,20 @@ class RoundtripTest(unittest.TestCase):
     def test_scanner_timeout_is_retryable(self):
         with mock.patch("pqc_v2_mainnet.urllib.request.urlopen", side_effect=TimeoutError()):
             self.assertEqual(rest(1, "/getChaintip"), "")
+
+    def test_wif_file_validation(self):
+        such = os.environ["DOGECOIN_SUCH_PATH"]
+        key = "QNvtKnf9Qi7jCRiPNsHhvibNo6P5rSHR1zsg3MvaZVomB2J3VnAG"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "wif"
+            for value, valid in ((key + "\n", True), (key + "\nextra", False),
+                                 (key + "\0", False), (key + "x", False), ("", False)):
+                with self.subTest(valid=valid, length=len(value)):
+                    path.write_bytes(value.encode())
+                    result = subprocess.run([such, "-c", "generate_public_key", "--wif-file", str(path)],
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.returncode == 0, valid)
+                    self.assertNotIn(key, result.stdout + result.stderr)
 
     def test_tool_transcript_redacts_private_keys(self):
         result = subprocess.CompletedProcess(

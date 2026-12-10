@@ -76,6 +76,11 @@ def broadcast(sendtx, raw, expected, directory, name):
 
 
 def main():
+    with tempfile.TemporaryDirectory(prefix="pqc-v2-wif-") as directory:
+        main_with_wif_directory(Path(directory))
+
+
+def main_with_wif_directory(wif_directory):
     parser = argparse.ArgumentParser(description=__doc__)
     def funding_option(*names):
         return next((os.environ[name] for name in names if os.environ.get(name)), None)
@@ -137,9 +142,12 @@ def main():
         with evidence_path.open("a") as file:
             file.write(line + "\n")
 
-    wif = Path(args.wif_file).read_text().strip() if args.wif_file else os.environ["FUNDED_WIF"].strip()
-    args.wif = wif
-    pubout = run(args.such, "generate_public_key", "-p", wif)
+    if not args.wif_file:
+        wif_path = wif_directory / "wif"
+        save(wif_path, os.environ["FUNDED_WIF"].strip() + "\n")
+        args.wif_file = str(wif_path)
+    os.environ.pop("FUNDED_WIF", None)
+    pubout = run(args.such, "generate_public_key", "--wif-file", args.wif_file)
     pubkey = bytes.fromhex(field(pubout, "public key hex"))
     address_match = re.search(r"^p2pkh address: (\S+)$", pubout, re.MULTILINE)
     keyhash = hashlib.new("ripemd160", hashlib.sha256(pubkey).digest()).hexdigest()
@@ -196,7 +204,7 @@ def main():
                 raise ValueError("insufficient funding")
             preparation = tx([(args.txid, args.vout)], [(args.value - args.prepare_fee, script)])
             signed = bytes.fromhex(field(run(args.such, "sign", "-x", preparation.hex(), "-s", args.script,
-                                             "-i", 0, "-h", 1, "-p", wif), "signed TX"))
+                                             "-i", 0, "-h", 1, "--wif-file", args.wif_file), "signed TX"))
             if outputs(signed) != [(args.value - args.prepare_fee, script)] or signed[41] == 0:
                 raise RuntimeError("preparatory transaction was not signed as expected")
             prep_id = txid(signed)
